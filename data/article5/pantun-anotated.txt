@@ -12,7 +12,7 @@
 }
 {
 "tokens": ["mobil", "belum", "dibalikin", "orangnya", "gabisa", "di", "telpon", "chat", "dari", "yang", "aku", "cuekin", "cuman", "chat", "darimu", "yang", "aku", "respon"],
-"ner_tags": ["O", "O", "O", "O", "B-TYP", "O", "B-TYP", "B-ASG", "O", "O", "O", "O", "B-TYP", "B-ASG", "O", "O", "O", "B-ASG"]
+"ner_tags": ["O", "O", "O", "O", "B-TYP", "O", "B-TYP", "B-ASG", "O", "O", "O", "O", "B-TYP", "B-ASG", "O", "O", "O", "O"]
 }
 {
 "tokens": ["masih", "berada", "di", "istanbul", "menghadiri", "launching", "buku", "moga", "doaku", "segera", "terkabul", "ketemu", "dengan", "jodoh", "terbaikku"],
@@ -116,7 +116,7 @@
 }
 {
 "tokens": ["alasan", "rebranding", "perusahaan", "facebook", "di", "ganti", "nama", "meta", "untuk", "apa", "lamalama", "pacaran", "kalau", "ujungnya", "jadi", "sumber", "airmata"],
-"ner_tags": ["O", "B-ASG", "O", "B-ASG", "O", "O", "O", "B-ASG", "O", "O", "B-TYP", "O", "O", "O", "O", "O", "B-TYP"]
+"ner_tags": ["O", "B-ASG", "O", "B-ASG", "O", "O", "O", "B-ASG", "O", "O", "B-TYP", "O", "O", "O", "O", "O", "O"]
 }
 {
 "tokens": ["ketika", "membeli", "pena", "bertemu", "teman", "surabaya", "buat", "kamu", "yang", "di", "sana", "salam", "rindu", "serindurindunya"],

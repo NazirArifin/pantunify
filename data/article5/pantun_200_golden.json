@@ -1,0 +1,424 @@
+{"tokens": ["Minum", "kopi", "di", "pinggir", "jalan", "Sambil", "lihat", "senja", "yang", "mulai", "redup", "Cuma", "kamu", "yang", "ada", "di", "pikiran", "Bikin", "hari", "hariku", "makin", "hidup"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "kuota", "paket", "internet", "Biar", "lancar", "main", "media", "sosial", "Notifikasi", "kamu", "paling", "aku", "tunggu", "banget", "Karena", "senyummu", "itu", "spesial"], "ner_tags": ["O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "kota", "Batu", "Niatnya", "mau", "healing", "biar", "tenang", "Nggak", "perlu", "jauh", "jauh", "cari", "sesuatu", "Lihat", "foto", "kamu", "aja", "hati", "langsung", "senang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "baju", "di", "toko", "sebelah", "Harganya", "mahal", "bikin", "pusing", "kepala", "Tanggal", "tua", "memang", "bikin", "resah", "Saldo", "ATM", "tinggal", "sisa", "doa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "O", "O"]}
+
+{"tokens": ["Makan", "siang", "pakai", "mie", "instan", "Kuahnya", "pedas", "bikin", "keringatan", "Dompet", "tipis", "di", "akhir", "bulan", "Senyum", "manis", "tetap", "dipertahankan"], "ner_tags": ["O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Lampu", "kamar", "sudah", "dimatikan", "Mata", "terpejam", "tapi", "susah", "tidur", "Bukannya", "istirahat", "malah", "overthinking", "masa", "depan", "Ujung", "ujungnya", "malah", "lapar", "dan", "ke", "dapur"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Buka", "laptop", "niatnya", "mau", "kerja", "Baru", "lima", "menit", "malah", "buka", "facebook", "Tugas", "numpuk", "belum", "selesai", "juga", "Padahal", "deadline", "sudah", "menumpuk"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "pasar", "beli", "terasi", "Pulangnya", "mampir", "beli", "es", "kelapa", "Katanya", "sayang", "dan", "peduli", "Eh", "tiba", "tiba", "menghilang", "tanpa", "berita"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Main", "layangan", "di", "tanah", "lapang", "Benangnya", "putus", "terbang", "ke", "awan", "Pas", "butuh", "duit", "bilangnya", "sayang", "Pas", "ditagih", "utang", "langsung", "hilang", "ingatan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "sepatu", "merek", "terkenal", "Fotonya", "diunggah", "setiap", "hari", "Gaya", "hidup", "di", "sosmed", "terlihat", "mahal", "Padahal", "aslinya", "pusing", "cicilan", "tiap", "pagi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "toko", "bangunan", "beli", "paku", "Pas", "beli", "rebutan", "sama", "Pak", "Teuku", "Hey", "katanya", "kamu", "rindu", "aku", "Eh", "ternyata", "hanya", "khyalanku"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-TYP"]}
+
+{"tokens": ["Buah", "durian", "buah", "manggis", "Belinya", "pas", "di", "Jakarta", "Barat", "Gue", "ketawa", "ngakak", "sampe", "nangis", "Lihat", "muka", "lu", "yg", "stres", "berat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O"]}
+
+{"tokens": ["Mau", "beli", "kopi", "nitip", "sama", "Papa", "Kopinya", "beli", "di", "Kota", "Bengkulu", "Katanya", "sih", "gk", "kenapa", "napa", "Tapi", "statusnya", "kok", "galau", "mulu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Bawa", "roti", "ke", "ruang", "tamu", "Rotinya", "buatan", "rumahan", "Duh", "kasian", "banget", "sih", "kamu", "Cintanya", "bertepuk", "sebelah", "tangan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "pasar", "cari", "bunga", "tabur", "Pas", "pulang", "kok", "sakit", "perut", "Ada", "orang", "diem", "diem", "kabur", "Eh", "ternyata", "abis", "kentut"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Liburan", "ke", "pantai", "sama", "si", "Yodi", "Udah", "dijemput", "dari", "pagi", "pagi", "Tak", "ada", "pacar", "jomblo", "pun", "jadi", "Tak", "ada", "yang", "chat", "aku", "tidur", "lagi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O"]}
+
+{"tokens": ["Ujan", "ujan", "minum", "yg", "anget", "anget", "Disuguhin", "teh", "ama", "kue", "lupis", "Gaya", "lu", "skrng", "keren", "banget", "Coba", "cek", "dompetnya", "pasti", "tipis"], "ner_tags": ["O", "O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "matcha", "ditemenin", "Dini", "Belinya", "jauh", "sampe", "ke", "kota", "Paris", "Ketawa", "terus", "hari", "ini", "Hati", "hati", "nanti", "malem", "nangis"], "ner_tags": ["O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Naik", "mobil", "baru", "sama", "si", "Arkan", "Nyetirnya", "belok", "belok", "gak", "pernah", "lurus", "Katanya", "situ", "mau", "hidup", "sehat", "kan", "Kok", "diajak", "olahraga", "nolak", "terus"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "kue", "minuman", "manis", "pandan", "Pas", "beli", "tumpah", "karena", "gak", "hati", "hati", "Ada", "yang", "blg", "mau", "kurusin", "badan", "Tapi", "hobinya", "makan", "gak", "berhenti"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "nasi", "goreng", "di", "Cikini", "Jangan", "lupa", "pakai", "acar", "Kok", "nongkrong", "terus", "akhir", "akhir", "ini", "Pasti", "lagi", "berantem", "sama", "pacar"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pas", "sarapan", "enaknya", "makan", "roti", "Masih", "laper", "karena", "belum", "kena", "nasi", "Katanya", "lagi", "cuti", "Kok", "msh", "buka", "laptop", "sih"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O", "O"]}
+
+{"tokens": ["Keliling", "kota", "cari", "tanaman", "Belinya", "di", "daerah", "Matraman", "Katanya", "cuman", "temanan", "Kok", "tiap", "malem", "suka", "telponan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Masak", "air", "biar", "mateng", "Lanjut", "bikin", "teh", "buat", "si", "Kanya", "Muka", "kamu", "sih", "emang", "ganteng", "Tapi", "sayang", "gak", "ada", "pacarnya"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Bangun", "pagi", "rasanya", "seger", "banget", "Pas", "santai", "lewat", "si", "burung", "gagak", "Outfit", "lo", "skrng", "keren", "banget", "Isi", "dompetnya", "keren", "juga", "gak"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Merantau", "jauh", "bareng", "si", "Mandra", "Tinggal", "di", "kost", "jangan", "lupa", "bawa", "sewa", "Jangan", "baper", "ya", "kita", "cuma", "bercanda", "Gak", "boleh", "ngomel", "nanti", "cepat", "tua"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "sembako", "di", "warung", "Pak", "Awe", "Disuruh", "si", "Ibu", "buat", "beli", "telur", "Bilangnya", "sih", "udah", "otewe", "Tapi", "kok", "baru", "bangun", "dari", "kasur"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "semen", "di", "toko", "bangunan", "Pas", "pergi", "mendung", "harus", "pake", "payung", "Dulu", "kita", "sering", "nongkrong", "barengan", "Pas", "punya", "pacar", "eh", "kitanya", "dibuang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "kota", "Blitar", "Melihat", "bunga", "tumbuh", "di", "taman", "Selamat", "ulang", "tahun", "semoga", "makin", "pintar", "Kadonya", "nyusul", "nunggu", "gajian"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Keliling", "kota", "sama", "Patricia", "Mampir", "bentar", "minum", "es", "kelapa", "muda", "Walau", "bertambah", "usia", "Mukamu", "tetap", "imut", "dan", "awet", "muda"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "buah", "di", "toko", "yang", "paling", "laku", "Jadinya", "beli", "buah", "kesemek", "Selamat", "ulang", "tahun", "cintaku", "Bahagia", "terus", "jgn", "sering", "ngambek"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O"]}
+
+{"tokens": ["Mancing", "ikan", "di", "tengah", "rawa", "Dapatnya", "cuma", "sandal", "butut", "Mantan", "bilang", "masih", "cinta", "Aku", "jawab", "Cintamu", "kecut"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "pasar", "beli", "semangka", "Pulangnya", "malah", "bawa", "ketela", "Pacarku", "bilang", "dia", "setia", "Padahal", "chat", "nya", "banyak", "yg", "ganda"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "B-DSM", "O"]}
+
+{"tokens": ["Burung", "gagak", "warnanya", "hitam", "Kalo", "putih", "itu", "bebek", "Udah", "diet", "40", "hari", "40", "malam", "Timbangan", "bilang", "Tetep", "gendut", "dek"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Nonton", "bioskop", "di", "akhir", "pekan", "Popcorn", "jatuh", "bikin", "kesel", "Pacarku", "ngajak", "nikahan", "Kukira", "sama", "aku", "eh", "ternyata", "dia", "ama", "yang", "lain"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Naik", "sepeda", "ke", "rumah", "kawan", "Ban", "bocor", "kena", "paku", "tajam", "Katanya", "sih", "paling", "dermawan", "Tapi", "upload", "doang", "pas", "kasih", "amplop", "lebaran"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "pasar", "beli", "pepaya", "Pepayanya", "manis", "tak", "terkira", "Sibuk", "flexing", "gaya", "kaya", "Tagihan", "paylater", "numpuk", "di", "dada"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "B-ASG", "O", "O", "O"]}
+
+{"tokens": ["Ke", "warung", "beli", "semangka", "Dibelah", "dua", "rasanya", "hambar", "Caption", "bijak", "tiap", "buka", "Padahal", "hidupnya", "penuh", "drama", "sabar"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "kafe", "bawa", "kamera", "Niatnya", "sih", "biar", "estetik", "Filter", "tebal", "luar", "biasa", "Sampai", "kucing", "pun", "jadi", "puitik"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pagi", "pagi", "minum", "kopi", "Kopinya", "pahit", "bikin", "melek", "Nge", "zoom", "pakai", "baju", "rapi", "Bawahnya", "sarung", "kaki", "nyeplek"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "donat", "isi", "kelapa", "Manis", "banget", "bikin", "senang", "Ngaku", "healing", "ke", "Eropa", "Ternyata", "foto", "di", "gang", "belakang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Naik", "sepur", "ke", "Kota", "Baru", "Duduk", "manis", "bawa", "jajan", "Followers", "banyak", "tapi", "palsu", "Beli", "like", "demi", "perhatian"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "Bukit", "Tinggi", "Lihat", "pemandangan", "bikin", "adem", "Katanya", "cinta", "sampai", "mati", "Eh", "baru", "LDR", "seminggu", "udah", "item"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "O", "O"]}
+
+{"tokens": ["Mancing", "ikan", "di", "sungai", "jernih", "Dapatnya", "lele", "malah", "senang", "Dulu", "bilang", "aku", "yang", "terpilih", "Sekarang", "ghosting", "tanpa", "kenang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Naik", "kapal", "ke", "Pulau", "Bintan", "Lihat", "sunset", "bareng", "mantan", "Biar", "cinta", "gak", "ketahan", "Tapi", "dompet", "jangan", "ikutan", "korban"], "ner_tags": ["O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "pagi", "ke", "lapangan", "Bawa", "termos", "dan", "cemilan", "Teriak", "save", "the", "environment", "Tapi", "buang", "sampah", "asal", "asalan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "I-ASG", "I-ASG", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "jeruk", "di", "pasar", "lama", "Dapat", "bonus", "satu", "kelapa", "Ngaku", "sibuk", "tiap", "drama", "Padahal", "scroll", "TikTok", "seharian", "juga", "bisa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O"]}
+
+{"tokens": ["Sarapan", "roti", "isi", "selai", "Ditemani", "kopi", "rasa", "vanilla", "Katanya", "hidup", "penuh", "damai", "Tapi", "suka", "gibah", "tetangga", "sebelah"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Main", "layangan", "di", "hari", "Sabtu", "Anginnya", "kencang", "sampai", "senja", "Suka", "bilang", "aku", "butuh", "waktu", "Tapi", "story", "nya", "sama", "yang", "berbeda"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "tisu", "dua", "ribuan", "Dapat", "bonus", "satu", "gelas", "Hidup", "nggak", "butuh", "penilaian", "Tapi", "kok", "update", "tiap", "kelas"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Ke", "toko", "beli", "bantal", "Bantalnya", "empuk", "warna", "pastel", "Sering", "bilang", "hidup", "simple", "Tapi", "insecure", "sama", "reels"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "B-ASG", "O", "B-ASG"]}
+
+{"tokens": ["Duduk", "santai", "di", "taman", "sore", "Minum", "teh", "sama", "jahe", "Jangan", "percaya", "gosip", "yang", "bertele", "tele", "Belajar", "mikir", "sebelum", "nyi", "nyir", "di", "IG"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT"]}
+
+{"tokens": ["Masak", "mi", "instan", "pakai", "telur", "Tambah", "cabai", "biar", "mantap", "Hidup", "bukan", "tentang", "follower", "Tapi", "siapa", "yang", "tetap", "di", "saat", "susah"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Main", "ke", "sawah", "lihat", "padi", "Petaninya", "senyum", "bahagia", "Hidup", "tenang", "bkn", "karena", "jadi", "trendy", "Tapi", "karena", "gak", "iri", "sama", "dunia"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Memasak", "nasi", "di", "pagi", "hari", "Sambil", "menunggu", "main", "layangan", "Lupa", "makan", "lupa", "mandi", "Yang", "penting", "level", "game", "ditingkatkan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "B-ASG", "O"]}
+
+{"tokens": ["Pergi", "belanja", "ke", "minimarket", "Pulang", "pulang", "bawa", "roti", "Katanya", "kerja", "sampai", "mepet", "Eh", "malah", "sibuk", "main", "TikTok", "lagi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Duduk", "bersila", "di", "tengah", "pantai", "Melihat", "angin", "kencang", "bertiup", "Janganlah", "kau", "hidup", "terlalu", "santai", "Rezeki", "menjauh", "jodoh", "pun", "kuncup"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "buaya", "di", "rawa", "rawa", "Buayanya", "sedang", "berenang", "kalem", "Pegal", "pipi", "ini", "menahan", "tawa", "Melihat", "kepala", "kakak", "terjepit", "helm"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pohon", "pisang", "daunnya", "layu", "Bisa", "dijadikan", "pupuk", "di", "sawah", "Saat", "abang", "bilang", "i", "laph", "yu", "Ku", "cuma", "bisa", "bilang", "cius", "miapah"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "I-ASG", "I-ASG", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Wajahmu", "memang", "imut", "Bodymu", "kecil", "kaya", "siput", "Tingkahmu", "membuatku", "salut", "Tapi", "sayang", "hobimu", "kentut"], "ner_tags": ["O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "kota", "Tuban", "Buat", "beli", "buah", "rambutan", "Mantan", "udah", "masuk", "pelaminan", "Kenapa", "kamu", "masih", "sendirian"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Dari", "Mampang", "nemu", "kaca", "Daun", "kelor", "rasa", "ketan", "Liat", "aja", "tampang", "yang", "baca", "Udah", "kayak", "kolor", "Setan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Hujan", "di", "Solo", "Banjir", "di", "Semarang", "Kasihan", "deh", "lo", "Masih", "jomblo", "sampe", "skrg"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-DSM"]}
+
+{"tokens": ["Narok", "uang", "di", "dalam", "saku", "Sakunya", "robek", "gara", "gara", "kuku", "Jangan", "sampai", "ko", "menghianatiku", "Karena", "hanya", "kau", "yang", "selalu", "ada", "di", "hatiku"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ikan", "cantik", "ya", "ikan", "lohan", "Durian", "dibikin", "bolu", "Laki", "laki", "yang", "ga", "tampan", "Eeh", "kasihan", "deh", "lu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-TYP", "O", "O", "O"]}
+
+{"tokens": ["Ketemu", "angkatan", "bawa", "senjata", "Angkatan", "bernama", "abang", "poltak", "Si", "adik", "manis", "memang", "cantik", "jelita", "Tapi", "sayang", "ketawanya", "kok", "seperti", "kuntilanak"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Buat", "jus", "si", "buah", "naga", "Kasih", "susu", "cap", "bendera", "di", "atasnya", "Hati", "hati", "pria", "pria", "yang", "hobi", "menggoda", "Karena", "biasanya", "mereka", "itu", "dari", "spesies", "buaya"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Kebiasan", "cowo", "suka", "yang", "di", "dalem", "daleman", "Jangan", "ngeres", "maksudnya", "jeroan", "Lebih", "baik", "punya", "pacar", "beriman", "Daripada", "punya", "pacar", "cabe", "cabean"], "ner_tags": ["B-TYP", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Di", "pinggir", "kolam", "makan", "bubur", "Jangan", "lupa", "pakai", "keripik", "Dari", "semalem", "aye", "ga", "bisa", "tidur", "Selalu", "teringat", "wajah", "mu", "yang", "cantik"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Indahnya", "lautan", "tak", "seindah", "dirimu", "Manisnya", "gula", "tak", "semanis", "dirimu", "Tapi", "di", "balik", "kelebihan", "ada", "kekurangan", "darimu", "Salah", "satunya", "kunignya", "gigimu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-TYP", "O"]}
+
+{"tokens": ["Ke", "stasiun", "naik", "kendaraan", "Duduk", "santai", "sambil", "makan", "roti", "Kalau", "memang", "kamu", "kangen", "Jangan", "cuma", "lihat", "story", "chat", "sini"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "B-ASG", "O"]}
+
+{"tokens": ["Ada", "kucing", "di", "atas", "asbes", "Ekornya", "panjang", "seperti", "ular", "Kalau", "kamu", "ingin", "sukses", "Jangan", "malas", "dan", "rajin", "belajar"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pagi", "pagi", "makan", "kuaci", "Jangan", "dimakan", "sama", "kulitnya", "Bagaimana", "pula", "kau", "ini", "Satu", "tambah", "satu", "masa", "tak", "bisa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Org", "sehat", "hidup", "bersih", "Org", "sakit", "hidup", "kepepet", "Siapa", "yang", "malas", "bebersih", "Nanti", "kawinnya", "sama", "monyet"], "ner_tags": ["B-DSM", "O", "O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Burung", "gelatik", "Hinggap", "di", "batu", "Kamu", "memang", "cantik", "Kok", "badannya", "bau"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Good", "morning", "Selamat", "pagi", "Gigi", "kuning", "Enggak", "pernah", "gosok", "gigi"], "ner_tags": ["B-ASG", "I-ASG", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "soimah", "Megang", "kayu", "Terus", "masalah", "Buat", "you"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "B-ASG"]}
+
+{"tokens": ["Ikan", "gabus", "di", "rawa", "rawa", "Ikan", "sepat", "nyangkut", "di", "jaring", "Perut", "sakit", "menahan", "tawa", "Melihat", "gigi", "lompat", "ke", "piring"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Nonton", "tv", "acara", "Si", "Unyil", "Nontonnya", "sambil", "rebahan", "Kenangan", "indah", "masa", "kecil", "Tidak", "pernah", "terima", "tagihan"], "ner_tags": ["O", "B-SKT", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "lomba", "makan", "kerupuk", "Minum", "susu", "bikin", "badan", "sehat", "Siapa", "bilang", "pacarku", "gemuk", "Itu", "supaya", "lebih", "gampang", "dilihat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Asam", "kandis", "asam", "jawa", "Satu", "peti", "di", "dalam", "kereta", "Jikalau", "nenek", "sudah", "tua", "Hati", "atuk", "tetaplah", "cinta"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "hutan", "bertemu", "gajah", "Gajah", "lari", "dikejar", "kanguru", "Aku", "sudah", "siap", "berangkat", "sekolah", "Ternyata", "sekarang", "hari", "Minggu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Buah", "pisang", "buah", "tomat", "Disimpan", "dalam", "lumbung", "padi", "Pantas", "tercium", "bau", "menyengat", "Rupanya", "Elson", "belum", "mandi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Tujuh", "belasan", "ada", "pawai", "Semua", "nonton", "ramai", "ramai", "Ke", "mana", "saja", "bawa", "gawai", "Tapi", "selalu", "tanya", "password", "WiFi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "B-ASG"]}
+
+{"tokens": ["Beli", "tomat", "bunder", "bunder", "Masak", "pasta", "pakai", "zaitun", "Kadang", "aku", "berasa", "minder", "Teman", "temanku", "jago", "bikin", "pantun"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "kebun", "binatang", "Perginya", "bersama", "orang", "tua", "Kalau", "ingin", "jadi", "pemenang", "Jangan", "pernah", "putus", "asa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Sekolah", "SMK", "namanya", "Bintara", "Murid", "muridnya", "mirip", "tentara", "Cintaku", "ke", "kamu", "tuh", "kayak", "utang", "negara", "Nggak", "lunas", "lunas", "meski", "dibayar", "tiap", "era"], "ner_tags": ["O", "B-SKT", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "toko", "emas", "beli", "gelang", "Pas", "keluar", "disambut", "matahari", "Kalau", "kamu", "jadi", "sinyal", "hilang", "Aku", "rela", "naik", "genteng", "tiap", "hari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ketuk", "paku", "memakai", "palu", "Palu", "jatuh", "terkena", "jamu", "Mau", "move", "on", "tapi", "gagal", "mulu", "Soalnya", "hatiku", "stuck", "di", "kamu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "I-ASG", "O", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Beli", "mobil", "dikasih", "remot", "Remot", "ilang", "susah", "ketemu", "Hatiku", "kayak", "koneksi", "lemot", "Susah", "nyambung", "kalau", "gak", "ada", "kamu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pagi", "pagi", "sarapan", "tempe", "Tersedak", "nasi", "hampir", "mati", "Kamu", "kayak", "lagu", "viral", "di", "FYP", "Masuk", "kuping", "kiri", "nempel", "di", "hati"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pakai", "mobil", "liburan", "ke", "Bandung", "Yang", "nyupirnya", "Bapak", "Septian", "Cinta", "ini", "kayak", "jemuran", "pas", "mendung", "Nggak", "kering", "kering", "nunggu", "kepastian"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Tangan", "basah", "karena", "air", "Air", "berputar", "bak", "menari", "Kalau", "kamu", "jadi", "sabun", "cair", "Aku", "rela", "kepleset", "tiap", "hari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Di", "bawah", "Inggrisnya", "under", "Dijelaskan", "tak", "mengerti", "Kamu", "memang", "bukan", "kalender", "Tapi", "selalu", "kutandai", "di", "hati"], "ner_tags": ["O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Malam", "malam", "melihat", "hantu", "Bawa", "dukun", "si", "paling", "berilmu", "Aku", "bukan", "kulkas", "dua", "pintu", "Tapi", "selalu", "sedia", "tempat", "buat", "kamu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Makan", "nasi", "pakai", "emping", "Rasanya", "pahit", "bikin", "heran", "Wajahmu", "kayak", "puzzle", "1000", "keping", "Sulit", "dimengerti", "tapi", "bikin", "penasaran"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Merdu", "suaranya", "burung", "pipit", "Terbang", "tinggi", "tengah", "lapang", "Cinta", "kita", "kayak", "sandal", "jepit", "Satu", "ilang", "hidup", "rasanya", "timpang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "Jakarta", "membeli", "hunian", "Bayar", "cicilannya", "lewat", "juragan", "Kamu", "bukan", "kopi", "susu", "kekinian", "Tapi", "efeknya", "bikin", "jantung", "deg", "degan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Di", "jalan", "raya", "aku", "nyasar", "Karena", "capek", "membeli", "kolak", "Wajahmu", "kayak", "diskon", "besar", "Susah", "banget", "buat", "ditolak"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "lilin", "krn", "butuh", "Mati", "lampu", "di", "rumah", "Liam", "Kamu", "bkn", "bintang", "jatuh", "Tapi", "bikin", "aku", "ngucap", "doa", "diam", "diam"], "ner_tags": ["O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O", "B-DSM", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Olahraga", "sehatlah", "tubuh", "Fisik", "kuat", "tenanglah", "batin", "Kamu", "kayak", "alarm", "subuh", "Bikin", "deg", "degan", "walau", "kadang", "dilewatin"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Karena", "jatuh", "bajuku", "kotor", "Coba", "lari", "di", "tengah", "lomba", "Cintaku", "ke", "kamu", "kayak", "printer", "kantor", "Sering", "error", "tapi", "terus", "dicoba"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "B-ASG", "O", "O", "O"]}
+
+{"tokens": ["Abang", "toko", "namanya", "Mujid", "Memberi", "diskon", "setiap", "hari", "Cintamu", "kayak", "sandal", "hilang", "di", "masjid", "Nggak", "kelihatan", "tapi", "selalu", "dicari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Potong", "wortel", "bentuk", "serong", "Bukannya", "matang", "malah", "gosong", "Diskon", "lewat", "auto", "borong", "Tagihan", "datang", "langsung", "kosong"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "dukun", "diberi", "jampi", "Dukunnya", "sambil", "menari", "Niat", "nabung", "tinggalah", "mimpi", "Karena", "checkout", "setiap", "hari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Sajam", "namanya", "celurit", "Kena", "kaki", "rasanya", "sakit", "Belanja", "dikit", "katanya", "irit", "Diskon", "lewat", "langsung", "bangkit"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Nasi", "liwet", "pakai", "daun", "salam", "Jangan", "lupa", "ditambah", "garam", "Gaji", "habis", "dalam", "semalam", "Akhir", "bulan", "jadi", "suram"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "pisang", "di", "atas", "meja", "Mejanya", "di", "pojok", "KUA", "Tangan", "lincah", "klik", "belanja", "Tabungan", "tinggal", "sisa", "doa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "Bali", "sama", "Mamat", "Cuacanya", "begitu", "hangat", "Baru", "niat", "hidup", "hemat", "Diskon", "lewat", "jadi", "semangat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Mata", "perih", "terkejap", "kejap", "Kena", "debu", "dari", "papan", "Gaji", "hilang", "dalam", "sekejap", "Sisa", "utang", "dan", "harapan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Matahari", "pancarkan", "sinar", "Indah", "bagai", "tiada", "duanya", "Diskon", "naik", "mata", "berbinar", "Sisa", "saldo", "Jangan", "ditanya"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Badut", "salju", "namanya", "Olaf", "Dibuat", "boneka", "jadi", "empuk", "Mau", "nabung", "tapi", "khilaf", "Akhir", "bulan", "makan", "kerupuk"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Tas", "sekolah", "warnanya", "abu", "Mulai", "basah", "karena", "susu", "Isi", "rekening", "tinggal", "debu", "Muka", "pasang", "senyum", "palsu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Di", "kuburan", "rasanya", "sepi", "Dingin", "sekali", "gemetar", "gigi", "Diskon", "gede", "hati", "happy", "Besoknya", "makan", "mie", "lagi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "B-ASG", "O"]}
+
+{"tokens": ["Pagi", "pagi", "minum", "teh", "hangat", "Sambil", "santai", "membaca", "surat", "Lihat", "diskon", "jadi", "semangat", "Lihat", "saldo", "langsung", "sekarat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "gitar", "ada", "senar", "Ada", "pensil", "ada", "surat", "Diskon", "gede", "mata", "berbinar", "Langsung", "checkout", "saldo", "melarat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O"]}
+
+{"tokens": ["Kuda", "lumping", "makan", "paku", "Bibir", "merah", "kena", "gincu", "Joblo", "gini", "bukan", "gak", "laku", "Cuma", "fokus", "nunggu", "yang", "lucu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-TYP", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Orang", "kaya", "banyak", "harta", "Bisa", "hidup", "sampai", "kiamat", "Nggak", "punya", "pacar", "bukan", "derita", "Dompet", "aman", "pulsa", "selamat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Debu", "jalan", "terkena", "mata", "Ambil", "Rohto", "ada", "di", "meja", "Bulan", "Februari", "penuh", "cinta", "Aku", "sih", "penuh", "cashback", "belanja"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O"]}
+
+{"tokens": ["Ke", "pasar", "membeli", "bando", "Bando", "bulat", "beraksen", "nemo", "Temen", "sibuk", "mikirin", "kado", "Aku", "sibuk", "mikirin", "diskon", "promo"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG"]}
+
+{"tokens": ["Malam", "malam", "ketemu", "kunti", "Karena", "kaget", "melempar", "pot", "Orang", "pacaran", "sibuk", "jaga", "hati", "Aku", "jaga", "berat", "badan", "udah", "repot"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ular", "di", "sawah", "tak", "berbisa", "Tapi", "disamperin", "buat", "celaka", "Ngeliat", "orang", "mesra", "sih", "biasa", "Yang", "bikin", "iri", "tuh", "paket", "data", "mereka"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jatuh", "cinta", "seperti", "di", "film", "Tertolak", "hati", "merana", "Weekend", "di", "rumah", "nonton", "film", "Nggak", "perlu", "debat", "mau", "nonton", "yang", "mana"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pak", "guru", "teriak", "awas", "Tak", "taunya", "kakinya", "kebas", "Punya", "pacar", "bikin", "was", "was", "Jomblo", "tenang", "tidur", "bebas"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Bos", "kerupuk", "namanya", "Andri", "Bos", "daging", "namanya", "Bobon", "Pergi", "ke", "pasar", "beli", "seledri", "Pulang", "pulang", "bawa", "stres", "dan", "bon"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "masjid", "memakai", "sarung", "Masjidnya", "di", "Kota", "Aceh", "Main", "gitar", "di", "depan", "warung", "Disangka", "pengamen", "dikasih", "receh"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pagi", "pagi", "datang", "paket", "Paket", "diangkat", "pakai", "tangan", "Niat", "jogging", "sambil", "diet", "Baru", "dua", "putaran", "beli", "gorengan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Makan", "asin", "pakai", "sambel", "goang", "Nasinya", "di", "atas", "lemari", "Niat", "rebahan", "lima", "menit", "doang", "Pas", "bangun", "udah", "ganti", "hari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Masak", "daging", "sesuai", "arahan", "Meleng", "dikit", "diambil", "gagak", "Belajar", "online", "sambil", "rebahan", "Zoom", "nya", "nyala", "nyawanya", "enggak"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "B-ASG", "O", "O", "O", "O"]}
+
+{"tokens": ["Ilmu", "Bahasa", "Arabnya", "ilm", "Yakhinah", "Bahasa", "Arab", "gulai", "Makan", "mie", "sambil", "nonton", "film", "Mie", "nya", "abis", "filmnya", "belum", "mulai"], "ner_tags": ["O", "O", "O", "O", "B-TYP", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Sebelum", "SD", "sekolah", "PAUD", "Banyak", "anak", "rasanya", "bising", "Niat", "belajar", "biar", "cumlaude", "Baru", "baca", "judul", "langsung", "pusing"], "ner_tags": ["O", "B-SKT", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ikan", "pindang", "dimasak", "petis", "Petis", "habis", "dimakan", "Gilang", "Ke", "gym", "pengen", "badan", "atletis", "Baru", "pemanasan", "udah", "pengen", "pulang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Wajah", "santai", "terlihat", "kalem", "Tapi", "hati", "butuh", "jalan", "jalan", "Lagi", "galau", "cari", "quotes", "dalem", "Ketemunya", "malah", "pantun", "dagelan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Hari", "ini", "aku", "halu", "Mikirin", "rumah", "sesuai", "design", "Makan", "di", "cafe", "foto", "dulu", "Saking", "lama", "es", "batunya", "resign"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "B-ASG"]}
+
+{"tokens": ["Pakai", "pensil", "membuat", "garis", "Pensil", "tumpul", "perlu", "diasah", "Caption", "galau", "full", "quotes", "Inggris", "Grammar", "nya", "bikin", "Google", "gelisah"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "B-ASG", "B-ASG", "O", "B-ASG", "O", "O", "B-ASG", "O"]}
+
+{"tokens": ["Ke", "kecamatan", "aku", "diutus", "Padahal", "kerja", "lagi", "hiatus", "Bilangnya", "pinjam", "dulu", "seratus", "Pas", "ditagih", "silaturahmi", "putus"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Bawang", "mulai", "dirajang", "Untuk", "membuat", "bumbu", "goang", "Sudah", "PD", "kirim", "chat", "panjang", "Dibalasnya", "ok", "doang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "B-ASG", "O", "O", "B-ASG", "O"]}
+
+{"tokens": ["Lempar", "batu", "ke", "jalan", "Terlindah", "oleh", "tank", "baja", "Ngaku", "ngirit", "tiap", "bulan", "Shopee", "bunyi", "langsung", "belanja"], "ner_tags": ["O", "O", "O", "O", "B-TYP", "O", "B-ASG", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O"]}
+
+{"tokens": ["Lihat", "kontak", "siapa", "yang", "aktif", "Nemu", "temen", "namanya", "Felix", "Niat", "hati", "ingin", "produktif", "Buka", "laptop", "langsung", "Netflix"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "B-ASG"]}
+
+{"tokens": ["Umat", "beragama", "dikenal", "taat", "Hatinya", "baik", "tak", "akan", "jahat", "Bilangnya", "I'm", "fine", "setiap", "saat", "Tapi", "tiap", "ditanya", "malah", "curhat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "B-ASG", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Minuman", "keras", "namanya", "amer", "Makanan", "asin", "namanya", "teri", "Ngakunya", "nggak", "suka", "pamer", "Tapi", "foto", "barang", "baru", "setiap", "hari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "shampoo", "harga", "satuan", "Malah", "dibayar", "sama", "Tian", "Sahabat", "waktu", "butuh", "bantuan", "Musuh", "saat", "disuruh", "gantian"], "ner_tags": ["O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Kalau", "belajar", "harus", "serius", "Supaya", "bisa", "raih", "prestasi", "Muka", "datar", "sok", "misterius", "Ternyata", "bingung", "gak", "paham", "situasi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Naik", "pesawat", "ke", "Balikpapan", "Telat", "sedikit", "karena", "lamban", "Janji", "ketemu", "jam", "delapan", "Datang", "jam", "sembilan", "tanpa", "beban"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Minum", "cincau", "di", "siang", "bolong", "Rasa", "cincaunya", "segar", "sekali", "Jangan", "pernah", "menjadi", "orang", "sombong", "Agar", "jauh", "dari", "penyakit", "hati"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Coba", "berlayar", "ke", "selat", "Malaka", "Tidaklah", "kecil", "deru", "ombaknya", "Syariat", "Islam", "jalannya", "kita", "Hadits", "Nabi", "sebagai", "petunjuknya"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "kota", "lama", "Mampir", "beli", "es", "kopi", "susu", "Gaya", "lo", "udah", "paling", "utama", "Tapi", "saldo", "jangan", "sampai", "lesu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "mangga", "di", "pinggir", "jalan", "Pulangnya", "naik", "ojek", "online", "Lagi", "sibuk", "ngejar", "impian", "Tetap", "santuy", "biar", "makin", "shine"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "B-TYP", "O", "O", "B-ASG"]}
+
+{"tokens": ["Pagi", "pagi", "makan", "roti", "bakar", "Minumnya", "teh", "hangat", "di", "teras", "Chat", "kamu", "bikin", "hati", "mekar", "Padahal", "cuma", "read", "doang", "yang", "jelas"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O"]}
+
+{"tokens": ["Naik", "sepeda", "keliling", "komplek", "Lihat", "kucing", "lagi", "tiduran", "Kamu", "itu", "ibarat", "geprek", "Pedasnya", "bikin", "kangen", "terus", "terusan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "pasar", "beli", "pepaya", "Pepayanya", "manis", "tak", "terkira", "Sibuk", "flexing", "gaya", "kaya", "Tagihan", "paylater", "numpuk", "di", "dada"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "B-ASG", "O", "O", "O"]}
+
+{"tokens": ["Mawar", "bersemi", "di", "batang", "kayu", "do", "you", "love", "me", "like", "i", "love", "you"], "ner_tags": ["O", "O", "O", "O", "O", "B-ASG", "B-ASG", "B-ASG", "B-ASG", "B-ASG", "B-ASG", "I-ASG", "I-ASG"]}
+
+{"tokens": ["Bread", "is", "roti", "shadow", "is", "bayang", "before", "you", "mati", "better", "you", "sembahyang"], "ner_tags": ["B-ASG", "B-ASG", "O", "B-ASG", "B-ASG", "O", "B-ASG", "B-ASG", "O", "B-ASG", "B-ASG", "O"]}
+
+{"tokens": ["Kan", "bandeng", "makan", "kawat", "orang", "ganteng", "numpang", "lewat"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Alangkah", "santunnya", "putri", "beredar", "Beredar", "mari", "diiring", "bangsi", "Alangkah", "untungnya", "gagak", "di", "bandar", "Setiap", "hari", "meminum", "Pepsi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "B-TYP", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Makan", "nasi", "sayurnya", "kangkung", "Ke", "pasar", "malam", "naik", "komidi", "putar", "Mandirilah", "mirip", "jelangkung", "Datang", "nggak", "dijemput", "pulang", "nggak", "diantar"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "Bandung", "membeli", "kaca", "Tidak", "lupa", "mencoba", "ketan", "Lihat", "saja", "tampang", "yang", "baca", "Sudah", "seperti", "kolornya", "setan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pohon", "jati", "dibuat", "gubuk", "Pasang", "pilar", "agar", "tegak", "Risiko", "asmara", "dunia", "Facebook", "Cinta", "ditolak", "blokir", "bertindak"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O"]}
+
+{"tokens": ["Tumbuh", "ilalang", "di", "semak", "semak", "Semak", "semak", "lalu", "dibersihkan", "Memang", "the", "power", "of", "emak", "emak", "Sein", "ke", "kiri", "belok", "ke", "kanan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "B-ASG", "I-ASG", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Makan", "siang", "pakai", "tempe", "Sore", "dikit", "pakai", "jagung", "Tampangnya", "memang", "oke", "Tapi", "sayang", "otaknya", "linglung"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Nonton", "TV", "acara", "si", "Unyil", "Nontonnya", "sambil", "rebahan", "Kenangan", "indah", "masa", "kecil", "Tidak", "pernah", "terima", "tagihan"], "ner_tags": ["O", "B-SKT", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "Tanah", "Abang", "beli", "tomat", "Jalan", "sedikit", "dapat", "kelengkeng", "Alhamdulillah", "kabar", "abang", "sehat", "Bagaimana", "kalau", "kita", "jalan", "neng"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Sayur", "yang", "busuk", "harus", "dibuang", "Tapi", "ambillah", "dua", "siung", "bawang", "Seandainya", "teman", "seperti", "uang", "Palsu", "atau", "asli", "bisa", "diterawang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "lapangan", "nonton", "wayang", "Jangan", "lupa", "membawa", "bekal", "Banyak", "uang", "abang", "disayang", "Tak", "ada", "uang", "abang", "ditinggal"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "buah", "manggis", "Ada", "juga", "buah", "anggur", "Awalnya", "romantis", "Pas", "tekdung", "malah", "kabur"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Makan", "bubur", "di", "atas", "meja", "Minumnya", "jus", "di", "atas", "rak", "Hari", "libur", "tetap", "bekerja", "Dapat", "bonus", "ambilnya", "di", "Irak"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Kalau", "dingin", "pakailah", "syal", "Sakit", "hati", "karena", "dendam", "Dasar", "nasib", "lagi", "sial", "Waktu", "main", "PLN", "padam"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O"]}
+
+{"tokens": ["Ke", "Ciamis", "cari", "kopiah", "Kopiah", "indah", "pasti", "kan", "didapati", "Begitu", "banyak", "gadis", "yang", "singgah", "Hanya", "kamu", "yang", "memikat", "hati"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Daging", "ayam", "dibuat", "gulai", "buat", "dimakan", "kita", "nanti", "Dirimu", "seorang", "yang", "ternilai", "takkan", "pernah", "bisa", "diganti"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Merah", "merah", "warna", "sepatu", "Dibeli", "dari", "kota", "baru", "Hai", "cantik", "maukah", "dirimu", "Menjalin", "kasih", "denganku"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Sebatang", "bakau", "ditancap", "paku", "Serdadu", "India", "dendangkan", "lagu", "Tidakkah", "engkau", "lihat", "mataku", "Seribu", "cinta", "sedang", "menunggu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Minum", "cincau", "di", "siang", "bolong", "Rasa", "cincaunya", "segar", "sekali", "Jangan", "pernah", "menjadi", "orang", "sombong", "Agar", "jauh", "dari", "penyakit", "hati"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Banyak", "sawah", "di", "Desa", "Jabong", "Banyak", "juga", "kebun", "di", "Desa", "Cimalaka", "Janganlah", "kamu", "suka", "berbohong", "Karena", "dusta", "membuat", "celaka"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "kota", "naik", "taksi", "Sambil", "jalan", "jalan", "keliling", "kota", "Punya", "dua", "sayap", "terbuat", "dari", "besi", "Benda", "apakah", "namanya"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jikalau", "tuan", "tajuk", "cendana", "Ambil", "gantang", "sukatkan", "pulut", "Jikalau", "tuan", "bijak", "laksana", "Binatang", "apa", "tanduk", "di", "mulut"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Kayu", "mahoni", "dari", "Balikpapan", "Dikirim", "memakai", "pesawat", "terbang", "Jati", "ditanam", "penuh", "harapan", "Sebentar", "tumbuh", "rumput", "ilalang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Bunga", "terang", "menawan", "hati", "Indah", "merekah", "ku", "pandangi", "Gunung", "tinggi", "akan", "ku", "daki", "Biar", "lautan", "akan", "ku", "sebrangi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ramai", "orang", "di", "hari", "Raya", "Petik", "jambu", "petik", "kweni", "Jika", "ingin", "punya", "sahabat", "setia", "Laba", "sama", "dibagi", "rugi", "sama", "diterjuni"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Aduhai", "indahnya", "berkenalan", "Jalan", "rejeki", "akan", "bermunculan", "Bagai", "pungguk", "merindukan", "bulan", "Sulit", "bagiku", "untuk", "merebut", "hatimu", "Dilan"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Buat", "patung", "untuk", "dijual", "Patungnya", "terbuat", "dari", "tanah", "Jika", "kau", "ingin", "beramal", "Pahamilah", "makna", "istiqomah"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Kepak", "sayap", "berirama", "Burung", "bangau", "turun", "ke", "sawah", "Tauhid", "adalah", "yang", "utama", "Sebagai", "kunci", "menuju", "surga"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Kemumu", "di", "dalam", "semak", "Jatuh", "sehelai", "selarasnya", "Meski", "ilmu", "setinggi", "tegak", "Tidak", "sembahyang", "apa", "gunanya"], "ner_tags": ["B-TYP", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Makan", "salad", "isi", "kani", "Makan", "pempek", "isi", "adaan", "Sungguh", "indah", "dunia", "ini", "Hidup", "rukun", "dalam", "perbedaan"], "ner_tags": ["O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ketika", "peniti", "patah", "Jangan", "gantikan", "dengan", "busa", "Ketika", "hati", "melemah", "Jangan", "lupakan", "Yang", "Maha", "Esa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ketika", "peniti", "patah", "Jangan", "gantikan", "dengan", "busa", "Ketika", "hati", "melemah", "Jangan", "lupakan", "Yang", "Maha", "Esa"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Sore", "sore", "bermain", "wayang", "Sambil", "main", "memakan", "biskuit", "Banyak", "uang", "abang", "disayang", "Abang", "pailit", "di", "semprit", "peluit"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "baut", "beli", "sekrup", "Beli", "online", "dari", "Jombang", "Dua", "anak", "sudah", "cukup", "Dua", "istri", "masih", "kurang"], "ner_tags": ["O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Mobil", "pickup", "mobil", "sedan", "Mobil", "resmi", "mobil", "bodong", "Anda", "sopan", "kami", "segan", "Anda", "songong", "kami", "todong"], "ner_tags": ["O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ngetik", "hp", "pakai", "jempol", "Habis", "itu", "makan", "kesemek", "Ada", "anak", "masih", "ngompol", "Ngompol", "di", "kasur", "baunya", "apek"], "ner_tags": ["O", "B-SKT", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Orang", "Jawa", "pergi", "ke", "Banda", "Membeli", "ikan", "dengan", "rebung", "Orang", "tua", "berbini", "muda", "Bagai", "rasa", "menang", "menyambung"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Buah", "markisa", "buah", "srikaya", "Oseng", "peria", "oseng", "genjer", "Ada", "ibu", "berlagak", "kaya", "Emas", "di", "tangan", "berjejer", "jejer"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Mau", "lebaran", "membayar", "zakat", "Membayar", "zakat", "ke", "Pak", "Lutfi", "Awas", "kamu", "jangan", "dekat", "dekat", "Itu", "iler", "nempel", "di", "pipi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "Ciledug", "Mampir", "di", "masjid", "liat", "beduk", "Liat", "si", "badala", "sapi", "lagi", "duduk", "Ane", "kirain", "setan", "buduk"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Buah", "duku", "buah", "kedon", "dong", "Jangan", "sampai", "makan", "isinya", "Jadi", "orang", "jangan", "suka", "bengong", "Ntar", "jadi", "kelihatan", "begonia"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "pasar", "beli", "kapur", "barus", "Pulang", "ke", "rumah", "lewat", "jalan", "lurus", "Jaga", "jarak", "itu", "harus", "Virus", "jadi", "kabur", "terus"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Orang", "kaya", "bawa", "palu", "Dipakai", "buat", "mukul", "buaya", "Aduh", "saya", "jadi", "malu", "Pasti", "situ", "lagi", "nyariin", "saya"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Orang", "kaya", "naik", "mobil", "Suzuki", "Pulang", "rumah", "goyang", "kaki", "Orang", "miskin", "jalan", "kaki", "Pulang", "rumah", "setengah", "mati"], "ner_tags": ["O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "pasar", "beli", "manga", "Pulang", "pulang", "malah", "bawa", "jeruk", "Gimana", "ente", "bisa", "berbangga", "Bedain", "mangga", "sama", "jeruk", "aja", "gak", "bisa"], "ner_tags": ["O", "O", "O", "O", "B-TYP", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Main", "bola", "di", "Senayan", "Main", "futsal", "di", "Kemang", "Maen", "bola", "menyehatkan", "Main", "futsal", "juga", "senang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Setan", "merah", "setan", "item", "Jangan", "marah", "kalau", "demen", "Kalo", "demen", "jangan", "diem", "Yang", "diem", "tandanya", "cemen"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Mancing", "ikan", "di", "sungai", "lebar", "Dapat", "ikan", "besar", "sekali", "Jangan", "cuma", "modal", "ngegombal", "Kalau", "suka", "kasih", "bukti"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ada", "kucing", "makan", "roti", "Rotinya", "jatuh", "dimakan", "lagi", "Kalau", "cinta", "bilang", "dari", "hati", "Jangan", "PHP", "lalu", "pergi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "O"]}
+
+{"tokens": ["Ke", "hutan", "cari", "burung", "nuri", "Eh", "burungnya", "malah", "terbang", "Jangan", "janji", "terus", "janji", "Nanti", "aku", "ilfil", "hilang", "peluang"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "pantai", "naik", "sepeda", "Sepedanya", "hampir", "jatuh", "Aku", "tuh", "bukan", "siapa", "siapa", "Tapi", "maunya", "jadi", "jodoh", "utuh"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "kota", "Prancis", "Jangan", "lupa", "beli", "roti", "Kalau", "kamu", "masih", "manis", "Berarti", "aku", "belum", "ganti", "kacamata", "ini"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "sawah", "ketemu", "itik", "Itiknya", "berenang", "di", "selokan", "Aku", "bukannya", "pelit", "Tapi", "traktiran", "nanti", "aja", "kalau", "gajian"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Beli", "sate", "di", "kota", "tua", "Makan", "enak", "tambah", "ketupat", "Kalau", "kamu", "cinta", "aku", "juga", "Langsung", "aja", "kita", "akad"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Jalan", "jalan", "ke", "Pulau", "Bali", "Lihat", "sunset", "sambil", "nyanyi", "Katanya", "cowok", "sejati", "Kok", "lihat", "kecoa", "langsung", "lari"], "ner_tags": ["O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "taman", "lihat", "kelinci", "Lari", "lari", "lompat", "tinggi", "Cantik", "cantik", "jago", "selfie", "Tapi", "sayang", "dompet", "tipis", "lagi"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-ASG", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "sekolah", "bawa", "bekal", "Bekalnya", "roti", "dan", "susu", "Cantik", "cantik", "susah", "diajak", "jalan", "Sok", "sibuk", "padahal", "nonton", "drakor", "mulu"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Pergi", "ke", "pasar", "beli", "ketela", "Sampai", "rumah", "langsung", "dimasak", "Katanya", "jomblo", "gapapa", "Tapi", "tiap", "malam", "curhatnya", "galau", "banget"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]}
+
+{"tokens": ["Ke", "bioskop", "nonton", "film", "Film", "horor", "bikin", "takut", "Katanya", "setia", "sehidup", "semati", "Tapi", "baru", "LDR", "udah", "angkat", "kaki"], "ner_tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "B-SKT", "O", "O", "O"]}
+

@@ -169,13 +169,13 @@ blnja,belanja
 bloghhh,blok
 bls,balas
 bnda,bunda
-bner,benar
+bner,bener
 "bner""",benar-benar
-bner2,benar-benar
-bneraan,benaran
-bneran,benaran
-bnern,benaran
-bnerr,benar
+bner2,bener-bener
+bneraan,beneran
+bneran,beneran
+bnern,beneran
+bnerr,bener
 bng,bang
 bngatt,banget
 bngeeeetttt,banget
@@ -196,6 +196,7 @@ bngunlah,bangunlah
 bngy,banget
 bnk,bang
 bnr,benar
+bnar,benar
 bnr2,benar-benar
 bnran,benaran
 bnrn,benaran
@@ -641,7 +642,6 @@ kluar,keluar
 kluarga,keluarga
 klw,kalau
 km,kamu
-km,kami
 kmana,kemana
 kmana2,kemana-mana
 kmar,kamar
@@ -1018,9 +1018,9 @@ org,orang
 org2,orang-orang
 orgny,orangnya
 orgtuanya,orang tuanya
-ori,orisinal
 orng,orang
 ortuny,orang tuanya
+otw,o te we
 pa2,pa-pa
 pacara,pacaran
 pacaranya,pacarannya
@@ -1117,7 +1117,12 @@ prcuma,percuma
 prcy,percaya
 prcya,percaya
 prempuan,perempuan
+prg,pergi
+prgi,pergi
 prh,parah
+prng,perang
+perg,perang
+prang,perang
 prhatian,perhatian
 prjuangan,perjuangan
 prlu,perlu
@@ -1181,6 +1186,7 @@ sblmnya,sebelumnya
 sblum,sebelum
 sbnarnya,sebenarnya
 sbnrny,sebenarnya
+sbnrnya,sebenarnya
 sbnyak,sebanyak
 sbr,sabar
 sbuah,sebuah
@@ -1259,7 +1265,7 @@ sktika,seketika
 sktlrang,sekarang
 slah,salah
 slahkan,salahkan
-slaluuuuu,selalu
+slaluuuuu,slalu
 slam,salam
 slamat,selamat
 slamet,selamat

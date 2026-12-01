@@ -1,0 +1,519 @@
+import argparse
+import json
+import os
+import random
+import re
+
+import nltk
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from nltk.corpus import cmudict
+from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
+from sklearn.metrics import classification_report, f1_score
+from sklearn.model_selection import StratifiedKFold
+from torch.optim import AdamW
+from torch.utils.data import DataLoader, Dataset
+from tqdm.auto import tqdm
+from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
+
+
+LABEL2ID = {"O": 0, "ASG": 1, "SKT": 2, "NONSTD": 3}
+BIO_TO_4CLASS = {
+    "O": "O",
+    "B-ASG": "ASG",
+    "I-ASG": "ASG",
+    "B-SKT": "SKT",
+    "I-SKT": "SKT",
+    "B-DSM": "NONSTD",
+    "I-DSM": "NONSTD",
+    "B-TYP": "NONSTD",
+    "I-TYP": "NONSTD",
+}
+
+nltk.download("cmudict", quiet=True)
+CMU_WORDS = set(cmudict.words())
+ID_STEMMER = StemmerFactory().create_stemmer()
+VOWELS = set("aiueoAIUEO")
+
+
+class WeightedFocalLoss(nn.Module):
+    def __init__(self, class_weights=None, gamma=2.0, ignore_index=-100):
+        super().__init__()
+        self.class_weights = class_weights
+        self.gamma = gamma
+        self.ignore_index = ignore_index
+
+    def forward(self, logits, targets):
+        ce_loss = F.cross_entropy(
+            logits.view(-1, logits.size(-1)),
+            targets.view(-1),
+            weight=self.class_weights,
+            reduction="none",
+            ignore_index=self.ignore_index,
+        )
+        pt = torch.exp(-ce_loss)
+        focal_loss = ((1 - pt) ** self.gamma) * ce_loss
+        valid_mask = targets.view(-1) != self.ignore_index
+        valid_values = focal_loss[valid_mask]
+        if valid_values.numel() == 0:
+            return focal_loss.new_tensor(0.0)
+        return valid_values.mean()
+
+
+class CharCNN(nn.Module):
+    def __init__(self, char_vocab_size, char_emb_dim=32, out_channels=128):
+        super().__init__()
+        self.embedding = nn.Embedding(char_vocab_size, char_emb_dim, padding_idx=0)
+        self.conv2 = nn.Conv1d(char_emb_dim, out_channels // 2, kernel_size=2, padding=1)
+        self.conv3 = nn.Conv1d(char_emb_dim, out_channels // 2, kernel_size=3, padding=1)
+        self.proj = nn.Linear(out_channels, out_channels)
+
+    def forward(self, char_ids):
+        bsz, words, word_len = char_ids.shape
+        x = char_ids.view(bsz * words, word_len)
+        x = self.embedding(x).transpose(1, 2)
+        c2 = F.relu(self.conv2(x)).max(dim=-1)[0]
+        c3 = F.relu(self.conv3(x)).max(dim=-1)[0]
+        feat = torch.cat([c2, c3], dim=-1)
+        feat = F.relu(self.proj(feat))
+        return feat.view(bsz, words, -1)
+
+
+class HybridPantunWordClassifier(nn.Module):
+    def __init__(self, bert_model_name, char_vocab_size, num_explicit_feats=8, num_labels=4):
+        super().__init__()
+        self.bert = AutoModel.from_pretrained(bert_model_name)
+        bert_dim = self.bert.config.hidden_size
+        char_dim = 128
+
+        self.char_cnn = CharCNN(char_vocab_size, char_emb_dim=32, out_channels=char_dim)
+        self.explicit_proj = nn.Sequential(nn.Linear(num_explicit_feats, 32), nn.ReLU())
+
+        total_dim = bert_dim + char_dim + 32
+        self.classifier = nn.Sequential(
+            nn.Dropout(0.2),
+            nn.Linear(total_dim, 256),
+            nn.ReLU(),
+            nn.Dropout(0.1),
+            nn.Linear(256, num_labels),
+        )
+
+    def forward(
+        self,
+        input_ids,
+        attention_mask,
+        word_subword_map,
+        char_ids,
+        explicit_feats,
+        labels=None,
+        loss_fn=None,
+    ):
+        bert_out = self.bert(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        bsz, words = word_subword_map.shape
+        batch_idx = torch.arange(bsz, device=input_ids.device).unsqueeze(1).expand(bsz, words)
+        word_bert_feats = bert_out[batch_idx, word_subword_map]
+        word_char_feats = self.char_cnn(char_ids)
+        word_exp_feats = self.explicit_proj(explicit_feats)
+        combined = torch.cat([word_bert_feats, word_char_feats, word_exp_feats], dim=-1)
+        logits = self.classifier(combined)
+
+        loss = None
+        if labels is not None and loss_fn is not None:
+            loss = loss_fn(logits, labels)
+        return {"loss": loss, "logits": logits}
+
+
+def extract_word_explicit_features(token: str, slang_set: set[str] | None = None) -> list[float]:
+    raw = str(token).strip()
+    alpha = "".join(ch for ch in raw if ch.isalpha())
+    n = len(alpha)
+    if n == 0:
+        return [0.0] * 8
+
+    lower = alpha.lower()
+    vowel_count = sum(1 for ch in alpha if ch in VOWELS)
+    vowel_ratio = vowel_count / n
+    is_all_upper = 1.0 if (alpha.isupper() and n >= 2) else 0.0
+    is_short_no_vowel = 1.0 if (n <= 4 and vowel_count == 0) else 0.0
+    has_repeated_char = 1.0 if re.search(r"(.)\1{2,}", lower) else 0.0
+    has_foreign_cluster = 1.0 if re.search(r"(th|sh|ch|oo|ee|qu|x|tion|ing$)", lower) else 0.0
+    in_cmu = 1.0 if (n >= 2 and lower in CMU_WORDS) else 0.0
+    stemmed = ID_STEMMER.stem(lower)
+    in_id_or_slang = 1.0 if (stemmed != lower or (slang_set is not None and lower in slang_set)) else 0.0
+    norm_len = min(n, 15) / 15.0
+
+    return [
+        vowel_ratio,
+        is_all_upper,
+        is_short_no_vowel,
+        has_repeated_char,
+        has_foreign_cluster,
+        in_cmu,
+        in_id_or_slang,
+        norm_len,
+    ]
+
+
+def load_and_convert_json_dataset(json_path: str, split_redup_fn=None) -> list[dict]:
+    converted_records = []
+    skipped = 0
+    with open(json_path, "r", encoding="utf-8") as f:
+        raw_text = f.read().strip()
+
+    if raw_text.startswith("["):
+        items = json.loads(raw_text)
+    else:
+        items = []
+        for line in raw_text.splitlines():
+            line = line.strip()
+            if line and line.startswith("{"):
+                try:
+                    items.append(json.loads(line))
+                except json.JSONDecodeError:
+                    skipped += 1
+
+    for item in items:
+        tokens = item.get("tokens", [])
+        ner_tags = item.get("ner_tags", [])
+        if not tokens or len(tokens) != len(ner_tags):
+            skipped += 1
+            continue
+
+        new_tokens, new_labels = [], []
+        for tok, tag in zip(tokens, ner_tags):
+            mapped_label = BIO_TO_4CLASS.get(tag.strip().upper(), "O")
+            if split_redup_fn is not None:
+                sub_tokens = split_redup_fn(tok)
+                if len(sub_tokens) > 1 and mapped_label == "NONSTD":
+                    for sub in sub_tokens:
+                        new_tokens.append(sub)
+                        new_labels.append(LABEL2ID["O"])
+                    continue
+            new_tokens.append(tok)
+            new_labels.append(LABEL2ID[mapped_label])
+
+        converted_records.append({"tokens": new_tokens, "labels": new_labels})
+
+    print(f"[DATASET] Berhasil konversi {len(converted_records)} (dilewati/korup: {skipped}).")
+    return converted_records
+
+
+class CharVocab:
+    def __init__(self):
+        self.char2idx = {"<PAD>": 0, "<UNK>": 1}
+        chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'-"
+        for ch in chars:
+            self.char2idx[ch] = len(self.char2idx)
+
+    def encode_word(self, word: str, max_word_len: int = 16) -> list[int]:
+        ids = [self.char2idx.get(ch, 1) for ch in word[:max_word_len]]
+        return ids + [0] * (max_word_len - len(ids))
+
+    def __len__(self):
+        return len(self.char2idx)
+
+
+class HybridPantunDataset(Dataset):
+    def __init__(
+        self,
+        records: list[dict],
+        tokenizer,
+        char_vocab: CharVocab,
+        slang_set=None,
+        max_seq_len: int = 128,
+        max_word_len: int = 16,
+    ):
+        self.records = records
+        self.tokenizer = tokenizer
+        self.char_vocab = char_vocab
+        self.slang_set = slang_set
+        self.max_seq_len = max_seq_len
+        self.max_word_len = max_word_len
+
+    def __len__(self):
+        return len(self.records)
+
+    def __getitem__(self, idx):
+        rec = self.records[idx]
+        words = rec["tokens"]
+        labels = rec["labels"]
+        enc = self.tokenizer(
+            words,
+            is_split_into_words=True,
+            truncation=True,
+            max_length=self.max_seq_len,
+            return_tensors="pt",
+        )
+        word_ids = enc.word_ids(batch_index=0)
+
+        word_subword_map = []
+        valid_words = []
+        valid_labels = []
+        seen_widx = set()
+
+        for sub_idx, w_idx in enumerate(word_ids):
+            if w_idx is not None and w_idx not in seen_widx:
+                seen_widx.add(w_idx)
+                word_subword_map.append(sub_idx)
+                valid_words.append(words[w_idx])
+                valid_labels.append(labels[w_idx])
+
+        char_ids = [self.char_vocab.encode_word(w, self.max_word_len) for w in valid_words]
+        exp_feats = [extract_word_explicit_features(w, self.slang_set) for w in valid_words]
+
+        return {
+            "input_ids": enc["input_ids"].squeeze(0),
+            "attention_mask": enc["attention_mask"].squeeze(0),
+            "word_subword_map": torch.tensor(word_subword_map, dtype=torch.long),
+            "char_ids": torch.tensor(char_ids, dtype=torch.long),
+            "explicit_feats": torch.tensor(exp_feats, dtype=torch.float),
+            "labels": torch.tensor(valid_labels, dtype=torch.long),
+        }
+
+
+def hybrid_collate_fn(batch: list[dict]) -> dict:
+    max_sub_len = max(x["input_ids"].size(0) for x in batch)
+    max_words = max(x["labels"].size(0) for x in batch)
+    max_char_len = batch[0]["char_ids"].size(1)
+    bsz = len(batch)
+
+    input_ids = torch.zeros((bsz, max_sub_len), dtype=torch.long)
+    attention_mask = torch.zeros((bsz, max_sub_len), dtype=torch.long)
+    word_subword_map = torch.zeros((bsz, max_words), dtype=torch.long)
+    char_ids = torch.zeros((bsz, max_words, max_char_len), dtype=torch.long)
+    explicit_feats = torch.zeros((bsz, max_words, 8), dtype=torch.float)
+    labels = torch.full((bsz, max_words), fill_value=-100, dtype=torch.long)
+
+    for i, item in enumerate(batch):
+        s_len = item["input_ids"].size(0)
+        w_len = item["labels"].size(0)
+        input_ids[i, :s_len] = item["input_ids"]
+        attention_mask[i, :s_len] = item["attention_mask"]
+        word_subword_map[i, :w_len] = item["word_subword_map"]
+        char_ids[i, :w_len, :] = item["char_ids"]
+        explicit_feats[i, :w_len, :] = item["explicit_feats"]
+        labels[i, :w_len] = item["labels"]
+
+    return {
+        "input_ids": input_ids,
+        "attention_mask": attention_mask,
+        "word_subword_map": word_subword_map,
+        "char_ids": char_ids,
+        "explicit_feats": explicit_feats,
+        "labels": labels,
+    }
+
+
+def set_seed(seed=42):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+def get_pantun_stratify_key(labels: list[int]) -> int:
+    label_set = set(labels)
+    if 2 in label_set:
+        return 2
+    if 1 in label_set:
+        return 1
+    if 3 in label_set:
+        return 3
+    return 0
+
+
+@torch.no_grad()
+def evaluate_model(model, val_loader, loss_fn, device):
+    model.eval()
+    total_loss = 0.0
+    all_preds = []
+    all_targets = []
+
+    for batch in val_loader:
+        batch_dev = {k: v.to(device) for k, v in batch.items()}
+        out = model(
+            input_ids=batch_dev["input_ids"],
+            attention_mask=batch_dev["attention_mask"],
+            word_subword_map=batch_dev["word_subword_map"],
+            char_ids=batch_dev["char_ids"],
+            explicit_feats=batch_dev["explicit_feats"],
+            labels=batch_dev["labels"],
+            loss_fn=loss_fn,
+        )
+        total_loss += out["loss"].item()
+        preds = torch.argmax(out["logits"], dim=-1).cpu().numpy()
+        targets = batch["labels"].numpy()
+
+        for p_seq, t_seq in zip(preds, targets):
+            for p, t in zip(p_seq, t_seq):
+                if t != -100:
+                    all_preds.append(int(p))
+                    all_targets.append(int(t))
+
+    avg_loss = total_loss / max(1, len(val_loader))
+    macro_f1 = f1_score(all_targets, all_preds, average="macro", zero_division=0)
+    return avg_loss, macro_f1, all_targets, all_preds
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--train-json", required=True, help="Path JSON/JSONL data training")
+    parser.add_argument("--save-dir", required=True, help="Folder output model")
+    parser.add_argument("--model-name", default="indobenchmark/indobert-base-p1")
+    parser.add_argument("--num-folds", type=int, default=5)
+    parser.add_argument("--epochs", type=int, default=12)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--bert-lr", type=float, default=2e-5)
+    parser.add_argument("--head-lr", type=float, default=5e-4)
+    parser.add_argument("--weight-decay", type=float, default=0.01)
+    parser.add_argument("--max-seq-len", type=int, default=128)
+    parser.add_argument("--max-word-len", type=int, default=16)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--focal-gamma", type=float, default=2.0)
+    parser.add_argument(
+        "--class-weights",
+        nargs=4,
+        type=float,
+        default=[1.0, 6.0, 8.0, 5.0],
+        help="Urutan bobot: O ASG SKT NONSTD",
+    )
+    args = parser.parse_args()
+
+    os.makedirs(args.save_dir, exist_ok=True)
+    set_seed(args.seed)
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"[INFO] Device: {device}")
+
+    tokenizer = AutoTokenizer.from_pretrained(args.model_name, do_lower_case=False)
+    char_vocab = CharVocab()
+
+    with open(os.path.join(args.save_dir, "char_vocab.json"), "w", encoding="utf-8") as f:
+        json.dump(char_vocab.char2idx, f, ensure_ascii=False, indent=2)
+
+    all_records = load_and_convert_json_dataset(args.train_json, split_redup_fn=None)
+    stratify_keys = [get_pantun_stratify_key(rec["labels"]) for rec in all_records]
+
+    skf = StratifiedKFold(n_splits=args.num_folds, shuffle=True, random_state=args.seed)
+    fold_best_scores = []
+    weights_tensor = torch.tensor(args.class_weights, dtype=torch.float).to(device)
+
+    for fold, (train_idx, val_idx) in enumerate(skf.split(all_records, stratify_keys), start=1):
+        print(f"\n{'=' * 65}")
+        print(f"MEMULAI FOLD {fold}/{args.num_folds} | Train: {len(train_idx)} | Val: {len(val_idx)}")
+        print(f"{'=' * 65}")
+
+        train_records = [all_records[i] for i in train_idx]
+        val_records = [all_records[i] for i in val_idx]
+
+        train_ds = HybridPantunDataset(
+            train_records, tokenizer, char_vocab, None, args.max_seq_len, args.max_word_len
+        )
+        val_ds = HybridPantunDataset(
+            val_records, tokenizer, char_vocab, None, args.max_seq_len, args.max_word_len
+        )
+
+        train_loader = DataLoader(
+            train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=hybrid_collate_fn
+        )
+        val_loader = DataLoader(
+            val_ds, batch_size=args.batch_size, shuffle=False, collate_fn=hybrid_collate_fn
+        )
+
+        model = HybridPantunWordClassifier(
+            bert_model_name=args.model_name,
+            char_vocab_size=len(char_vocab),
+            num_explicit_feats=8,
+            num_labels=4,
+        ).to(device)
+
+        loss_fn = WeightedFocalLoss(class_weights=weights_tensor, gamma=args.focal_gamma, ignore_index=-100)
+
+        optimizer_grouped_parameters = [
+            {"params": model.bert.parameters(), "lr": args.bert_lr, "weight_decay": args.weight_decay},
+            {"params": model.char_cnn.parameters(), "lr": args.head_lr, "weight_decay": args.weight_decay},
+            {"params": model.explicit_proj.parameters(), "lr": args.head_lr, "weight_decay": args.weight_decay},
+            {"params": model.classifier.parameters(), "lr": args.head_lr, "weight_decay": args.weight_decay},
+        ]
+        optimizer = AdamW(optimizer_grouped_parameters)
+        total_steps = len(train_loader) * args.epochs
+        scheduler = get_linear_schedule_with_warmup(
+            optimizer,
+            num_warmup_steps=int(0.1 * total_steps),
+            num_training_steps=total_steps,
+        )
+
+        best_val_f1 = -1.0
+        best_ckpt_path = os.path.join(args.save_dir, f"best_hybrid_fold{fold}.pt")
+
+        for epoch in range(1, args.epochs + 1):
+            model.train()
+            train_loss = 0.0
+
+            for batch in tqdm(train_loader, desc=f"Fold {fold} | Epoch {epoch}/{args.epochs}", leave=False):
+                optimizer.zero_grad()
+                batch_dev = {k: v.to(device) for k, v in batch.items()}
+                out = model(
+                    input_ids=batch_dev["input_ids"],
+                    attention_mask=batch_dev["attention_mask"],
+                    word_subword_map=batch_dev["word_subword_map"],
+                    char_ids=batch_dev["char_ids"],
+                    explicit_feats=batch_dev["explicit_feats"],
+                    labels=batch_dev["labels"],
+                    loss_fn=loss_fn,
+                )
+                loss = out["loss"]
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                optimizer.step()
+                scheduler.step()
+                train_loss += loss.item()
+
+            avg_train_loss = train_loss / max(1, len(train_loader))
+            val_loss, val_macro_f1, y_true, y_pred = evaluate_model(model, val_loader, loss_fn, device)
+            print(
+                f"Epoch {epoch:02d} | Train Loss: {avg_train_loss:.4f} | "
+                f"Val Loss: {val_loss:.4f} | Val Macro-F1: {val_macro_f1:.4f}"
+            )
+
+            if val_macro_f1 > best_val_f1:
+                best_val_f1 = val_macro_f1
+                print(
+                    classification_report(
+                        y_true,
+                        y_pred,
+                        target_names=["O", "ASG", "SKT", "NONSTD"],
+                        digits=4,
+                        zero_division=0,
+                    )
+                )
+                torch.save(
+                    {
+                        "fold": fold,
+                        "epoch": epoch,
+                        "val_macro_f1": best_val_f1,
+                        "model_state_dict": model.state_dict(),
+                        "config": {
+                            "bert_model_name": args.model_name,
+                            "char_vocab_size": len(char_vocab),
+                            "num_explicit_feats": 8,
+                            "num_labels": 4,
+                            "id2label": {0: "O", 1: "ASG", 2: "SKT", 3: "NONSTD"},
+                        },
+                    },
+                    best_ckpt_path,
+                )
+
+        print(f"[FOLD {fold}] Best Val Macro-F1: {best_val_f1:.4f}")
+        fold_best_scores.append(best_val_f1)
+
+    print(f"\n{'=' * 65}")
+    print(f"RINGKASAN {args.num_folds}-FOLD | Mean Macro-F1: {np.mean(fold_best_scores):.4f} ± {np.std(fold_best_scores):.4f}")
+    print(f"Per-Fold Scores: {[round(s, 4) for s in fold_best_scores]}")
+    print(f"{'=' * 65}")
+
+
+if __name__ == "__main__":
+    main()

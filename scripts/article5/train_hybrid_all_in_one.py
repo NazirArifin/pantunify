@@ -1,8 +1,10 @@
 import argparse
+import csv
 import json
 import os
 import random
 import re
+from datetime import datetime
 
 import nltk
 import numpy as np
@@ -200,6 +202,32 @@ def load_and_convert_json_dataset(json_path: str, split_redup_fn=None) -> list[d
     return converted_records
 
 
+def load_slang_terms_csv(csv_path: str) -> set[str]:
+    if not os.path.exists(csv_path):
+        raise FileNotFoundError(f"File slang tidak ditemukan: {csv_path}")
+
+    terms = set()
+    header_candidates = {"slang", "kata", "term", "istilah", "word"}
+
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.reader(f)
+        for row_idx, row in enumerate(reader):
+            if not row:
+                continue
+            for col in row:
+                term = str(col).strip().lower()
+                if not term:
+                    continue
+                if row_idx == 0 and term in header_candidates:
+                    continue
+                terms.add(term)
+
+    if not terms:
+        raise ValueError(f"File slang kosong atau tidak terbaca: {csv_path}")
+
+    return terms
+
+
 class CharVocab:
     def __init__(self):
         self.char2idx = {"<PAD>": 0, "<UNK>": 1}
@@ -373,6 +401,11 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--focal-gamma", type=float, default=2.0)
     parser.add_argument(
+        "--slang-csv",
+        default="/content/drive/MyDrive/slang.csv",
+        help="Path file CSV slang",
+    )
+    parser.add_argument(
         "--class-weights",
         nargs=4,
         type=float,
@@ -384,8 +417,17 @@ def main():
     os.makedirs(args.save_dir, exist_ok=True)
     set_seed(args.seed)
 
+    run_started_at = datetime.now().astimezone().isoformat()
+    run_tag = datetime.now().strftime("%Y%m%d_%H%M%S")
+    metrics_jsonl_path = os.path.join(args.save_dir, f"training_metrics_{run_tag}.jsonl")
+    best_reports_path = os.path.join(args.save_dir, f"best_reports_{run_tag}.txt")
+    summary_json_path = os.path.join(args.save_dir, f"training_summary_{run_tag}.json")
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[INFO] Device: {device}")
+
+    slang_set_ref = load_slang_terms_csv(args.slang_csv)
+    print(f"[INFO] Jumlah slang term: {len(slang_set_ref)}")
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name, do_lower_case=False)
     char_vocab = CharVocab()
@@ -398,7 +440,41 @@ def main():
 
     skf = StratifiedKFold(n_splits=args.num_folds, shuffle=True, random_state=args.seed)
     fold_best_scores = []
+    fold_summaries = []
     weights_tensor = torch.tensor(args.class_weights, dtype=torch.float).to(device)
+    global_best_val_f1 = -1.0
+    global_best_ckpt_path = os.path.join(args.save_dir, "best_hybrid_global.pt")
+    global_best_fold = None
+    global_best_epoch = None
+
+    with open(metrics_jsonl_path, "w", encoding="utf-8") as f:
+        f.write(
+            json.dumps(
+                {
+                    "event": "run_started",
+                    "started_at": run_started_at,
+                    "train_json": args.train_json,
+                    "save_dir": args.save_dir,
+                    "model_name": args.model_name,
+                    "num_folds": args.num_folds,
+                    "epochs": args.epochs,
+                    "batch_size": args.batch_size,
+                    "bert_lr": args.bert_lr,
+                    "head_lr": args.head_lr,
+                    "weight_decay": args.weight_decay,
+                    "max_seq_len": args.max_seq_len,
+                    "max_word_len": args.max_word_len,
+                    "seed": args.seed,
+                    "focal_gamma": args.focal_gamma,
+                    "class_weights": args.class_weights,
+                    "slang_csv": args.slang_csv,
+                    "slang_terms_count": len(slang_set_ref),
+                    "device": str(device),
+                },
+                ensure_ascii=False,
+            )
+            + "\n"
+        )
 
     for fold, (train_idx, val_idx) in enumerate(skf.split(all_records, stratify_keys), start=1):
         print(f"\n{'=' * 65}")
@@ -409,10 +485,10 @@ def main():
         val_records = [all_records[i] for i in val_idx]
 
         train_ds = HybridPantunDataset(
-            train_records, tokenizer, char_vocab, None, args.max_seq_len, args.max_word_len
+            train_records, tokenizer, char_vocab, slang_set_ref, args.max_seq_len, args.max_word_len
         )
         val_ds = HybridPantunDataset(
-            val_records, tokenizer, char_vocab, None, args.max_seq_len, args.max_word_len
+            val_records, tokenizer, char_vocab, slang_set_ref, args.max_seq_len, args.max_word_len
         )
 
         train_loader = DataLoader(
@@ -446,7 +522,7 @@ def main():
         )
 
         best_val_f1 = -1.0
-        best_ckpt_path = os.path.join(args.save_dir, f"best_hybrid_fold{fold}.pt")
+        fold_best_epoch = None
 
         for epoch in range(1, args.epochs + 1):
             model.train()
@@ -478,41 +554,124 @@ def main():
                 f"Val Loss: {val_loss:.4f} | Val Macro-F1: {val_macro_f1:.4f}"
             )
 
+            is_fold_best = False
+            is_global_best = False
+            best_report_text = None
             if val_macro_f1 > best_val_f1:
                 best_val_f1 = val_macro_f1
-                print(
-                    classification_report(
-                        y_true,
-                        y_pred,
-                        target_names=["O", "ASG", "SKT", "NONSTD"],
-                        digits=4,
-                        zero_division=0,
-                    )
+                fold_best_epoch = epoch
+                is_fold_best = True
+                best_report_text = classification_report(
+                    y_true,
+                    y_pred,
+                    target_names=["O", "ASG", "SKT", "NONSTD"],
+                    digits=4,
+                    zero_division=0,
                 )
-                torch.save(
-                    {
-                        "fold": fold,
-                        "epoch": epoch,
-                        "val_macro_f1": best_val_f1,
-                        "model_state_dict": model.state_dict(),
-                        "config": {
-                            "bert_model_name": args.model_name,
-                            "char_vocab_size": len(char_vocab),
-                            "num_explicit_feats": 8,
-                            "num_labels": 4,
-                            "id2label": {0: "O", 1: "ASG", 2: "SKT", 3: "NONSTD"},
+                print(best_report_text)
+                if val_macro_f1 > global_best_val_f1:
+                    global_best_val_f1 = val_macro_f1
+                    global_best_fold = fold
+                    global_best_epoch = epoch
+                    is_global_best = True
+                    torch.save(
+                        {
+                            "fold": fold,
+                            "epoch": epoch,
+                            "val_macro_f1": global_best_val_f1,
+                            "model_state_dict": model.state_dict(),
+                            "config": {
+                                "bert_model_name": args.model_name,
+                                "char_vocab_size": len(char_vocab),
+                                "num_explicit_feats": 8,
+                                "num_labels": 4,
+                                "id2label": {0: "O", 1: "ASG", 2: "SKT", 3: "NONSTD"},
+                            },
                         },
-                    },
-                    best_ckpt_path,
+                        global_best_ckpt_path,
+                    )
+                    print(
+                        f"[GLOBAL BEST UPDATED] Fold {fold} Epoch {epoch} "
+                        f"Macro-F1: {global_best_val_f1:.4f} -> {global_best_ckpt_path}"
+                    )
+
+            with open(metrics_jsonl_path, "a", encoding="utf-8") as f:
+                f.write(
+                    json.dumps(
+                        {
+                            "event": "epoch_end",
+                            "fold": fold,
+                            "epoch": epoch,
+                            "train_loss": avg_train_loss,
+                            "val_loss": val_loss,
+                            "val_macro_f1": val_macro_f1,
+                            "is_fold_best": is_fold_best,
+                            "is_global_best": is_global_best,
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
                 )
+            if best_report_text is not None:
+                with open(best_reports_path, "a", encoding="utf-8") as f:
+                    f.write(f"[FOLD {fold} | EPOCH {epoch} | Val Macro-F1 {val_macro_f1:.4f}]\n")
+                    f.write(best_report_text)
+                    f.write("\n\n")
 
         print(f"[FOLD {fold}] Best Val Macro-F1: {best_val_f1:.4f}")
         fold_best_scores.append(best_val_f1)
+        fold_summary = {
+            "fold": fold,
+            "train_size": len(train_idx),
+            "val_size": len(val_idx),
+            "best_val_macro_f1": best_val_f1,
+            "best_epoch": fold_best_epoch,
+        }
+        fold_summaries.append(fold_summary)
+        with open(metrics_jsonl_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"event": "fold_end", **fold_summary}, ensure_ascii=False) + "\n")
 
     print(f"\n{'=' * 65}")
     print(f"RINGKASAN {args.num_folds}-FOLD | Mean Macro-F1: {np.mean(fold_best_scores):.4f} ± {np.std(fold_best_scores):.4f}")
     print(f"Per-Fold Scores: {[round(s, 4) for s in fold_best_scores]}")
+    if global_best_val_f1 >= 0:
+        print(f"Checkpoint global terbaik: {global_best_ckpt_path} | Macro-F1: {global_best_val_f1:.4f}")
     print(f"{'=' * 65}")
+
+    run_summary = {
+        "started_at": run_started_at,
+        "completed_at": datetime.now().astimezone().isoformat(),
+        "train_json": args.train_json,
+        "save_dir": args.save_dir,
+        "model_name": args.model_name,
+        "num_folds": args.num_folds,
+        "epochs": args.epochs,
+        "batch_size": args.batch_size,
+        "seed": args.seed,
+        "slang_csv": args.slang_csv,
+        "slang_terms_count": len(slang_set_ref),
+        "device": str(device),
+        "mean_macro_f1": float(np.mean(fold_best_scores)),
+        "std_macro_f1": float(np.std(fold_best_scores)),
+        "fold_best_scores": [float(x) for x in fold_best_scores],
+        "fold_summaries": fold_summaries,
+        "global_best": {
+            "val_macro_f1": float(global_best_val_f1) if global_best_val_f1 >= 0 else None,
+            "fold": global_best_fold,
+            "epoch": global_best_epoch,
+            "checkpoint_path": global_best_ckpt_path if global_best_val_f1 >= 0 else None,
+        },
+        "artifacts": {
+            "metrics_jsonl": metrics_jsonl_path,
+            "best_reports_txt": best_reports_path,
+            "summary_json": summary_json_path,
+            "char_vocab_json": os.path.join(args.save_dir, "char_vocab.json"),
+        },
+    }
+    with open(summary_json_path, "w", encoding="utf-8") as f:
+        json.dump(run_summary, f, ensure_ascii=False, indent=2)
+    with open(metrics_jsonl_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"event": "run_completed", "summary_json": summary_json_path}, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,13 @@ from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warm
 
 
 LABEL2ID = {"O": 0, "ASG": 1, "SKT": 2, "NONSTD": 3}
+DEFAULT_COST_MATRIX = [
+    # Pred:  O    ASG   SKT  NONSTD
+    [       0.0,  1.2,  1.2,  0.4],  # Target: O      (O->NONSTD ringan, O->ASG/SKT sedang)
+    [       2.5,  0.0,  1.5,  1.0],  # Target: ASG    (ASG->O dihukum berat agar tidak masuk G2P ID)
+    [       3.0,  1.5,  0.0,  1.2],  # Target: SKT    (SKT->O paling fatal karena gagal Rumus A)
+    [       2.0,  1.0,  1.2,  0.0],  # Target: NONSTD (NONSTD->O dihukum agar tidak lolos sebagai baku)
+]
 BIO_TO_4CLASS = {
     "O": "O",
     "B-ASG": "ASG",
@@ -40,28 +47,59 @@ ID_STEMMER = StemmerFactory().create_stemmer()
 VOWELS = set("aiueoAIUEO")
 
 
-class WeightedFocalLoss(nn.Module):
-    def __init__(self, class_weights=None, gamma=2.0, ignore_index=-100):
+class CostSensitiveFocalLoss(nn.Module):
+    """
+    Kombinasi Focal Loss (dengan pt murni) dan Matriks Penalti Pasangan Kelas (4x4).
+    Urutan kelas: 0=O, 1=ASG, 2=SKT, 3=NONSTD.
+    """
+    def __init__(
+        self,
+        class_weights: torch.Tensor | None = None,
+        cost_matrix: torch.Tensor | None = None,
+        gamma: float = 2.0,
+        ignore_index: int = -100,
+    ):
         super().__init__()
         self.class_weights = class_weights
+        self.cost_matrix = cost_matrix
         self.gamma = gamma
         self.ignore_index = ignore_index
 
-    def forward(self, logits, targets):
-        ce_loss = F.cross_entropy(
-            logits.view(-1, logits.size(-1)),
-            targets.view(-1),
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        logits_flat = logits.view(-1, logits.size(-1))
+        targets_flat = targets.view(-1)
+
+        valid_mask = targets_flat != self.ignore_index
+        if valid_mask.sum() == 0:
+            return logits.new_tensor(0.0)
+
+        logits_valid = logits_flat[valid_mask]
+        targets_valid = targets_flat[valid_mask]
+
+        # 1. Hitung probabilitas murni (pt) tanpa terdistorsi bobot kelas
+        ce_raw = F.cross_entropy(logits_valid, targets_valid, reduction="none")
+        pt = torch.exp(-ce_raw)
+        focal_factor = (1.0 - pt) ** self.gamma
+
+        # 2. Terapkan bobot dasar per kelas target
+        ce_weighted = F.cross_entropy(
+            logits_valid,
+            targets_valid,
             weight=self.class_weights,
             reduction="none",
-            ignore_index=self.ignore_index,
         )
-        pt = torch.exp(-ce_loss)
-        focal_loss = ((1 - pt) ** self.gamma) * ce_loss
-        valid_mask = targets.view(-1) != self.ignore_index
-        valid_values = focal_loss[valid_mask]
-        if valid_values.numel() == 0:
-            return focal_loss.new_tensor(0.0)
-        return valid_values.mean()
+        loss = focal_factor * ce_weighted
+
+        # 3. Terapkan penalti berbasis matriks biaya (target -> prediksi)
+        if self.cost_matrix is not None:
+            probs = F.softmax(logits_valid, dim=-1)
+            # Ambil baris biaya sesuai label asli: shape (N, num_classes)
+            target_costs = self.cost_matrix[targets_valid]
+            # Ekspektasi penalti kesalahan berdasarkan distribusi probabilitas prediksi
+            expected_penalty = (probs * target_costs).sum(dim=-1)
+            loss = loss * (1.0 + expected_penalty)
+
+        return loss.mean()
 
 
 class CharCNN(nn.Module):
@@ -86,6 +124,11 @@ class CharCNN(nn.Module):
 class HybridPantunWordClassifier(nn.Module):
     def __init__(self, bert_model_name, char_vocab_size, num_explicit_feats=8, num_labels=4):
         super().__init__()
+        self.bert_model_name = bert_model_name
+        self.char_vocab_size = char_vocab_size
+        self.num_explicit_feats = num_explicit_feats
+        self.num_labels = num_labels
+
         self.bert = AutoModel.from_pretrained(bert_model_name)
         bert_dim = self.bert.config.hidden_size
         char_dim = 128
@@ -126,6 +169,52 @@ class HybridPantunWordClassifier(nn.Module):
             loss = loss_fn(logits, labels)
         return {"loss": loss, "logits": logits}
 
+    def save_pretrained(self, save_directory: str, tokenizer, char_vocab: "CharVocab", extra_meta: dict | None = None):
+        os.makedirs(save_directory, exist_ok=True)
+        # 1. Simpan bobot dalam format safetensors (kontigu agar aman dari shared tensor)
+        state_dict = {k: v.detach().cpu().contiguous() for k, v in self.state_dict().items()}
+        save_file(state_dict, os.path.join(save_directory, "model.safetensors"))
+
+        # 2. Simpan config arsitektur & metadata
+        config_data = {
+            "bert_model_name": self.bert_model_name,
+            "char_vocab_size": self.char_vocab_size,
+            "num_explicit_feats": self.num_explicit_feats,
+            "num_labels": self.num_labels,
+            "id2label": {"0": "O", "1": "ASG", "2": "SKT", "3": "NONSTD"},
+            "label2id": {"O": 0, "ASG": 1, "SKT": 2, "NONSTD": 3},
+            **(extra_meta or {}),
+        }
+        with open(os.path.join(save_directory, "config.json"), "w", encoding="utf-8") as f:
+            json.dump(config_data, f, ensure_ascii=False, indent=2)
+
+        # 3. Simpan char_vocab & tokenizer dalam folder yang sama
+        with open(os.path.join(save_directory, "char_vocab.json"), "w", encoding="utf-8") as f:
+            json.dump(char_vocab.char2idx, f, ensure_ascii=False, indent=2)
+        tokenizer.save_pretrained(save_directory)
+
+    @classmethod
+    def from_pretrained(cls, save_directory: str, device: str | torch.device = "cpu"):
+        with open(os.path.join(save_directory, "config.json"), "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+
+        model = cls(
+            bert_model_name=cfg["bert_model_name"],
+            char_vocab_size=cfg["char_vocab_size"],
+            num_explicit_feats=cfg["num_explicit_feats"],
+            num_labels=cfg["num_labels"],
+        )
+        state_dict = load_file(os.path.join(save_directory, "model.safetensors"), device="cpu")
+        model.load_state_dict(state_dict)
+        model.to(device)
+        model.eval()
+
+        tokenizer = AutoTokenizer.from_pretrained(save_directory)
+        with open(os.path.join(save_directory, "char_vocab.json"), "r", encoding="utf-8") as f:
+            char2idx = json.load(f)
+
+        return model, tokenizer, char2idx, cfg
+
 
 def extract_word_explicit_features(token: str, slang_set: set[str] | None = None) -> list[float]:
     raw = str(token).strip()
@@ -158,48 +247,52 @@ def extract_word_explicit_features(token: str, slang_set: set[str] | None = None
     ]
 
 
-def load_and_convert_json_dataset(json_path: str, split_redup_fn=None) -> list[dict]:
-    converted_records = []
+def load_and_convert_json_dataset(json_path: str) -> list[dict]:
+    converted_pantuns = []
     skipped = 0
     with open(json_path, "r", encoding="utf-8") as f:
         raw_text = f.read().strip()
 
-    if raw_text.startswith("["):
-        items = json.loads(raw_text)
-    else:
-        items = []
-        for line in raw_text.splitlines():
-            line = line.strip()
-            if line and line.startswith("{"):
-                try:
-                    items.append(json.loads(line))
-                except json.JSONDecodeError:
-                    skipped += 1
+    items = json.loads(raw_text) if raw_text.startswith("[") else [
+        json.loads(line) for line in raw_text.splitlines() if line.strip().startswith("{")
+    ]
 
     for item in items:
-        tokens = item.get("tokens", [])
-        ner_tags = item.get("ner_tags", [])
-        if not tokens or len(tokens) != len(ner_tags):
+        lines_data = item.get("lines")
+        # Kompatibel mundur jika JSON masih format lama (flat tokens)
+        if not lines_data and "tokens" in item:
+            lines_data = [{"tokens": item["tokens"], "ner_tags": item["ner_tags"]}]
+
+        if not lines_data:
             skipped += 1
             continue
 
-        new_tokens, new_labels = [], []
-        for tok, tag in zip(tokens, ner_tags):
-            mapped_label = BIO_TO_4CLASS.get(tag.strip().upper(), "O")
-            if split_redup_fn is not None:
-                sub_tokens = split_redup_fn(tok)
-                if len(sub_tokens) > 1 and mapped_label == "NONSTD":
-                    for sub in sub_tokens:
-                        new_tokens.append(sub)
-                        new_labels.append(LABEL2ID["O"])
-                    continue
-            new_tokens.append(tok)
-            new_labels.append(LABEL2ID[mapped_label])
+        converted_lines = []
+        all_labels_in_pantun = []
+        valid_pantun = True
 
-        converted_records.append({"tokens": new_tokens, "labels": new_labels})
+        for ln in lines_data:
+            tokens = ln.get("tokens", [])
+            ner_tags = ln.get("ner_tags", [])
+            if not tokens or len(tokens) != len(ner_tags):
+                valid_pantun = False
+                break
+            labels = [LABEL2ID[BIO_TO_4CLASS.get(t.strip().upper(), "O")] for t in ner_tags]
+            converted_lines.append({"tokens": tokens, "labels": labels})
+            all_labels_in_pantun.extend(labels)
 
-    print(f"[DATASET] Berhasil konversi {len(converted_records)} (dilewati/korup: {skipped}).")
-    return converted_records
+        if not valid_pantun:
+            skipped += 1
+            continue
+
+        converted_pantuns.append({
+            "pantun_id": item.get("pantun_id"),
+            "lines": converted_lines,
+            "all_labels": all_labels_in_pantun,
+        })
+
+    print(f"[DATASET] Berhasil konversi {len(converted_pantuns)} bait pantun (dilewati: {skipped}).")
+    return converted_pantuns
 
 
 def load_slang_terms_csv(csv_path: str) -> set[str]:
@@ -396,7 +489,7 @@ def main():
     parser.add_argument("--bert-lr", type=float, default=2e-5)
     parser.add_argument("--head-lr", type=float, default=5e-4)
     parser.add_argument("--weight-decay", type=float, default=0.01)
-    parser.add_argument("--max-seq-len", type=int, default=128)
+    parser.add_argument("--max-seq-len", type=int, default=48)
     parser.add_argument("--max-word-len", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--focal-gamma", type=float, default=2.0)
@@ -418,10 +511,10 @@ def main():
     set_seed(args.seed)
 
     run_started_at = datetime.now().astimezone().isoformat()
-    run_tag = datetime.now().strftime("%Y%m%d_%H%M%S")
-    metrics_jsonl_path = os.path.join(args.save_dir, f"training_metrics_{run_tag}.jsonl")
-    best_reports_path = os.path.join(args.save_dir, f"best_reports_{run_tag}.txt")
-    summary_json_path = os.path.join(args.save_dir, f"training_summary_{run_tag}.json")
+    metrics_jsonl_path = os.path.join(args.save_dir, "training_metrics.jsonl")
+    best_reports_path = os.path.join(args.save_dir, "best_reports.txt")
+    summary_json_path = os.path.join(args.save_dir, "training_summary.json")
+    best_model_dir = os.path.join(args.save_dir, "best_model")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[INFO] Device: {device}")
@@ -429,19 +522,20 @@ def main():
     slang_set_ref = load_slang_terms_csv(args.slang_csv)
     print(f"[INFO] Jumlah slang term: {len(slang_set_ref)}")
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model_name, do_lower_case=False)
+    tokenizer = AutoTokenizer.from_pretrained(args.model_name, do_lower_case=True)
     char_vocab = CharVocab()
 
     with open(os.path.join(args.save_dir, "char_vocab.json"), "w", encoding="utf-8") as f:
         json.dump(char_vocab.char2idx, f, ensure_ascii=False, indent=2)
 
-    all_records = load_and_convert_json_dataset(args.train_json, split_redup_fn=None)
-    stratify_keys = [get_pantun_stratify_key(rec["labels"]) for rec in all_records]
+    all_pantuns = load_and_convert_json_dataset(args.train_json)
+    stratify_keys = [get_pantun_stratify_key(p["all_labels"]) for p in all_pantuns]
 
     skf = StratifiedKFold(n_splits=args.num_folds, shuffle=True, random_state=args.seed)
     fold_best_scores = []
     fold_summaries = []
     weights_tensor = torch.tensor(args.class_weights, dtype=torch.float).to(device)
+    cost_matrix_tensor = torch.tensor(DEFAULT_COST_MATRIX, dtype=torch.float, device=device)
     global_best_val_f1 = -1.0
     global_best_ckpt_path = os.path.join(args.save_dir, "best_hybrid_global.pt")
     global_best_fold = None
@@ -476,13 +570,13 @@ def main():
             + "\n"
         )
 
-    for fold, (train_idx, val_idx) in enumerate(skf.split(all_records, stratify_keys), start=1):
+    for fold, (train_idx, val_idx) in enumerate(skf.split(all_pantuns, stratify_keys), start=1):
         print(f"\n{'=' * 65}")
         print(f"MEMULAI FOLD {fold}/{args.num_folds} | Train: {len(train_idx)} | Val: {len(val_idx)}")
         print(f"{'=' * 65}")
 
-        train_records = [all_records[i] for i in train_idx]
-        val_records = [all_records[i] for i in val_idx]
+        train_records = [ln for i in train_idx for ln in all_pantuns[i]["lines"]]
+        val_records = [ln for i in val_idx for ln in all_pantuns[i]["lines"]]
 
         train_ds = HybridPantunDataset(
             train_records, tokenizer, char_vocab, slang_set_ref, args.max_seq_len, args.max_word_len
@@ -505,7 +599,12 @@ def main():
             num_labels=4,
         ).to(device)
 
-        loss_fn = WeightedFocalLoss(class_weights=weights_tensor, gamma=args.focal_gamma, ignore_index=-100)
+        loss_fn = CostSensitiveFocalLoss(
+            class_weights=weights_tensor,
+            cost_matrix=cost_matrix_tensor,
+            gamma=args.focal_gamma,
+            ignore_index=-100,
+        )
 
         optimizer_grouped_parameters = [
             {"params": model.bert.parameters(), "lr": args.bert_lr, "weight_decay": args.weight_decay},
@@ -574,21 +673,35 @@ def main():
                     global_best_fold = fold
                     global_best_epoch = epoch
                     is_global_best = True
-                    torch.save(
-                        {
-                            "fold": fold,
-                            "epoch": epoch,
-                            "val_macro_f1": global_best_val_f1,
-                            "model_state_dict": model.state_dict(),
-                            "config": {
-                                "bert_model_name": args.model_name,
-                                "char_vocab_size": len(char_vocab),
-                                "num_explicit_feats": 8,
-                                "num_labels": 4,
-                                "id2label": {0: "O", 1: "ASG", 2: "SKT", 3: "NONSTD"},
-                            },
+                    # torch.save(
+                    #     {
+                    #         "fold": fold,
+                    #         "epoch": epoch,
+                    #         "val_macro_f1": global_best_val_f1,
+                    #         "model_state_dict": model.state_dict(),
+                    #         "config": {
+                    #             "bert_model_name": args.model_name,
+                    #             "char_vocab_size": len(char_vocab),
+                    #             "num_explicit_feats": 8,
+                    #             "num_labels": 4,
+                    #             "max_seq_len": args.max_seq_len,
+                    #             "max_word_len": args.max_word_len,
+                    #             "id2label": {0: "O", 1: "ASG", 2: "SKT", 3: "NONSTD"},
+                    #         },
+                    #     },
+                    #     global_best_ckpt_path,
+                    # )
+                    model.save_pretrained(
+                        best_model_dir,
+                        tokenizer=tokenizer,
+                        char_vocab=char_vocab,
+                        extra_meta={
+                            "best_fold": fold,
+                            "best_epoch": epoch,
+                            "val_macro_f1": float(global_best_val_f1),
+                            "max_seq_len": args.max_seq_len,
+                            "max_word_len": args.max_word_len,
                         },
-                        global_best_ckpt_path,
                     )
                     print(
                         f"[GLOBAL BEST UPDATED] Fold {fold} Epoch {epoch} "

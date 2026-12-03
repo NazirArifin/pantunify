@@ -1,0 +1,18 @@
+{
+  "unconstrained": {
+    "pantun_evaluated": 212,
+    "line_count": 848,
+    "line_syllable_exact_match": 0.9575471698113207,
+    "line_syllable_mae": 0.055424528301886794,
+    "line_rhyme_exact_match": 0.8985849056603774,
+    "rhyme_scheme_accuracy": 0.9669811320754716
+  },
+  "fsa_constrained": {
+    "pantun_evaluated": 212,
+    "line_count": 848,
+    "line_syllable_exact_match": 0.9540094339622641,
+    "line_syllable_mae": 0.0589622641509434,
+    "line_rhyme_exact_match": 0.8985849056603774,
+    "rhyme_scheme_accuracy": 0.9669811320754716
+  }
+}

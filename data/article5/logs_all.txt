@@ -61,7 +61,7 @@ Total Token Salah Prediksi: 59
 [Pantun #70 | Baris 4 | Skema: a-a-a-a] Token='kunignya' | Gold=NONSTD (B-TYP) -> Pred=O (conf=1.00) | Baris: "Salah satunya kunignya gigimu"
 [Pantun #74 | Baris 2 | Skema: a-b-a-b] Token='Org' | Gold=NONSTD (B-DSM) -> Pred=O (conf=0.65) | Baris: "Org sakit hidup kepepet"
 
-
+---------------------------------
 
 [INFO] Total urutan kata valid dimuat: 2202
 
@@ -81,3 +81,8 @@ weighted avg     0.9964    0.9962    0.9962      2351
 
 Word Exact Match (Unconstrained CRF) : 434/441 (98.41%)
 Word Exact Match (FSA-Constrained)   : 432/441 (97.96%)
+
+
+---------------------------------------
+
+

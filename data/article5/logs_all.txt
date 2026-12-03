@@ -1,0 +1,83 @@
+========================================================================
+HASIL EVALUASI UNSEEN GOLD STANDARD (pantun_200_golden_lines.json)
+========================================================================
+Total Bait Pantun      : 212 (Metadata CSV terhubung: 212 baris)
+Total Baris            : 848
+Total Token            : 3801
+------------------------------------------------------------------------
+Token Accuracy         : 0.9845 (98.45%)
+Macro Precision        : 0.8965
+Macro Recall           : 0.7805
+Macro F1-Score         : 0.8298
+Weighted F1-Score      : 0.9840
+Line Exact Match       : 794/848 (93.63%)
+Bait Exact Match       : 166/212 (78.30%)
+========================================================================
+
+Classification Report (4-Class):
+              precision    recall  f1-score   support
+
+           O     0.9907    0.9942    0.9925      3644
+         ASG     0.8174    0.8034    0.8103       117
+         SKT     1.0000    0.7857    0.8800        14
+      NONSTD     0.7778    0.5385    0.6364        26
+
+    accuracy                         0.9845      3801
+   macro avg     0.8965    0.7805    0.8298      3801
+weighted avg     0.9839    0.9845    0.9840      3801
+
+Confusion Matrix (Baris = Gold, Kolom = Prediksi):
+Gold \ Pred          O       ASG       SKT    NONSTD
+O                 3623        19         0         2
+ASG                 22        94         0         1
+SKT                  1         1        11         1
+NONSTD              11         1         0        14
+
+Total Token Salah Prediksi: 59
+------------------------------------------------------------------------
+[Pantun #2 | Baris 3 | Skema: a-b-a-b] Token='Notifikasi' | Gold=O (O) -> Pred=ASG (conf=0.51) | Baris: "Notifikasi kamu paling aku tunggu banget"
+[Pantun #3 | Baris 2 | Skema: a-b-a-b] Token='healing' | Gold=ASG (B-ASG) -> Pred=O (conf=0.63) | Baris: "Niatnya mau healing biar tenang"
+[Pantun #7 | Baris 1 | Skema: a-b-a-b] Token='laptop' | Gold=O (O) -> Pred=ASG (conf=0.94) | Baris: "Buka laptop niatnya mau kerja"
+[Pantun #7 | Baris 4 | Skema: a-b-a-b] Token='deadline' | Gold=ASG (B-ASG) -> Pred=O (conf=0.99) | Baris: "Padahal deadline sudah menumpuk"
+[Pantun #11 | Baris 4 | Skema: a-a-a-a] Token='khyalanku' | Gold=NONSTD (B-TYP) -> Pred=O (conf=1.00) | Baris: "Eh ternyata hanya khyalanku"
+[Pantun #12 | Baris 4 | Skema: a-b-a-b] Token='lu' | Gold=O (O) -> Pred=NONSTD (conf=0.76) | Baris: "Lihat muka lu yg stres berat"
+[Pantun #17 | Baris 3 | Skema: a-b-a-b] Token='lu' | Gold=O (O) -> Pred=NONSTD (conf=0.78) | Baris: "Gaya lu skrng keren banget"
+[Pantun #22 | Baris 4 | Skema: a-a-a-b] Token='laptop' | Gold=O (O) -> Pred=ASG (conf=0.92) | Baris: "Kok msh buka laptop sih"
+[Pantun #26 | Baris 2 | Skema: a-a-a-a] Token='kost' | Gold=ASG (B-ASG) -> Pred=O (conf=0.98) | Baris: "Tinggal di kost jangan lupa bawa sewa"
+[Pantun #34 | Baris 3 | Skema: a-b-a-b] Token='diet' | Gold=O (O) -> Pred=ASG (conf=0.97) | Baris: "Udah diet 40 hari 40 malam"
+[Pantun #35 | Baris 2 | Skema: a-b-a-c] Token='Popcorn' | Gold=O (O) -> Pred=ASG (conf=0.95) | Baris: "Popcorn jatuh bikin kesel"
+[Pantun #37 | Baris 3 | Skema: a-a-a-a] Token='flexing' | Gold=ASG (B-ASG) -> Pred=O (conf=0.70) | Baris: "Sibuk flexing gaya kaya"
+[Pantun #39 | Baris 3 | Skema: a-b-a-b] Token='Filter' | Gold=O (O) -> Pred=ASG (conf=0.59) | Baris: "Filter tebal luar biasa"
+[Pantun #48 | Baris 2 | Skema: a-b-a-c] Token='vanilla' | Gold=ASG (B-ASG) -> Pred=O (conf=0.93) | Baris: "Ditemani kopi rasa vanilla"
+[Pantun #51 | Baris 3 | Skema: a-b-c-d] Token='simple' | Gold=ASG (B-ASG) -> Pred=O (conf=0.96) | Baris: "Sering bilang hidup simple"
+[Pantun #51 | Baris 4 | Skema: a-b-c-d] Token='reels' | Gold=ASG (B-ASG) -> Pred=O (conf=0.58) | Baris: "Tapi insecure sama reels"
+[Pantun #54 | Baris 3 | Skema: a-b-a-b] Token='trendy' | Gold=ASG (B-ASG) -> Pred=O (conf=0.75) | Baris: "Hidup tenang bkn karena jadi trendy"
+[Pantun #55 | Baris 4 | Skema: a-b-a-b] Token='level' | Gold=ASG (B-ASG) -> Pred=O (conf=0.83) | Baris: "Yang penting level game ditingkatkan"
+[Pantun #59 | Baris 3 | Skema: a-b-a-b] Token='laph' | Gold=ASG (I-ASG) -> Pred=O (conf=0.72) | Baris: "Saat abang bilang i laph yu"
+[Pantun #59 | Baris 3 | Skema: a-b-a-b] Token='yu' | Gold=ASG (I-ASG) -> Pred=O (conf=0.99) | Baris: "Saat abang bilang i laph yu"
+[Pantun #65 | Baris 4 | Skema: a-b-a-b] Token='Eeh' | Gold=NONSTD (B-TYP) -> Pred=O (conf=0.96) | Baris: "Eeh kasihan deh lu"
+[Pantun #68 | Baris 1 | Skema: a-a-a-a] Token='Kebiasan' | Gold=NONSTD (B-TYP) -> Pred=O (conf=1.00) | Baris: "Kebiasan cowo suka yang di dalem daleman"
+[Pantun #68 | Baris 1 | Skema: a-a-a-a] Token='cowo' | Gold=O (O) -> Pred=ASG (conf=0.74) | Baris: "Kebiasan cowo suka yang di dalem daleman"
+[Pantun #70 | Baris 4 | Skema: a-a-a-a] Token='kunignya' | Gold=NONSTD (B-TYP) -> Pred=O (conf=1.00) | Baris: "Salah satunya kunignya gigimu"
+[Pantun #74 | Baris 2 | Skema: a-b-a-b] Token='Org' | Gold=NONSTD (B-DSM) -> Pred=O (conf=0.65) | Baris: "Org sakit hidup kepepet"
+
+
+
+[INFO] Total urutan kata valid dimuat: 2202
+
+[EVAL] Unconstrained CRF (6-State O1..C2):
+              precision    recall  f1-score   support
+
+          C1     0.9942    0.9971    0.9956       343
+          C2     0.0000    0.0000    0.0000         1
+          N1     1.0000    0.9961    0.9980      1016
+          N2     0.6000    1.0000    0.7500         6
+          O1     0.9967    0.9978    0.9973       920
+          O2     1.0000    0.9846    0.9922        65
+
+    accuracy                         0.9962      2351
+   macro avg     0.7652    0.8293    0.7889      2351
+weighted avg     0.9964    0.9962    0.9962      2351
+
+Word Exact Match (Unconstrained CRF) : 434/441 (98.41%)
+Word Exact Match (FSA-Constrained)   : 432/441 (97.96%)

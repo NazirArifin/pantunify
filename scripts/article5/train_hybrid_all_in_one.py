@@ -12,6 +12,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from nltk.corpus import cmudict
+from safetensors.torch import load_file, save_file
 from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 from sklearn.metrics import classification_report, f1_score
 from sklearn.model_selection import StratifiedKFold
@@ -24,10 +25,10 @@ from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warm
 LABEL2ID = {"O": 0, "ASG": 1, "SKT": 2, "NONSTD": 3}
 DEFAULT_COST_MATRIX = [
     # Pred:  O    ASG   SKT  NONSTD
-    [       0.0,  1.2,  1.2,  0.4],  # Target: O      (O->NONSTD ringan, O->ASG/SKT sedang)
+    [       0.0,  1.2,  1.0,  0.4],  # Target: O
     [       2.5,  0.0,  1.5,  1.0],  # Target: ASG    (ASG->O dihukum berat agar tidak masuk G2P ID)
-    [       3.0,  1.5,  0.0,  1.2],  # Target: SKT    (SKT->O paling fatal karena gagal Rumus A)
-    [       2.0,  1.0,  1.2,  0.0],  # Target: NONSTD (NONSTD->O dihukum agar tidak lolos sebagai baku)
+    [       3.5,  1.5,  0.0,  2.0],  # Target: SKT    (SKT->O/NONSTD dihukum lebih berat)
+    [       2.0,  1.0,  1.5,  0.0],  # Target: NONSTD
 ]
 BIO_TO_4CLASS = {
     "O": "O",
@@ -45,6 +46,30 @@ nltk.download("cmudict", quiet=True)
 CMU_WORDS = set(cmudict.words())
 ID_STEMMER = StemmerFactory().create_stemmer()
 VOWELS = set("aiueoAIUEO")
+COMMON_ID_ABBR = [
+    "ktp", "stnk", "bpkb", "kk", "npwp", "bpjs", "atm", "otp",
+    "php", "pdkt", "clbk", "ldr", "cod", "dp", "tf", "dm", "vc",
+    "dpr", "mpr", "kpk", "tni", "pns", "asn", "bumn", "umkm", "rt", "rw",
+    "pln", "pdam", "bbm", "lpg", "spbu", "krl", "mrt", "lrt",
+    "sd", "smp", "sma", "smk", "ipk", "sks", "kkn", "pkl", "uts", "uas",
+    "tv", "hp", "ac", "wc", "usb", "pc", "cpu", "ssd", "ig", "wa", "fb",
+    "rs", "igd", "icu", "ugd", "kb", "tbc", "dbd",
+    "kg", "km", "cm", "mm", "gr", "ml", "cc", "rp", "pp", "ppkm", "psbb", "wfh", "wfo",
+    "ceo", "hrd", "it", "cs", "pr", "mc", "dj", "vip", "vvip", "nkri", "pbb",
+]
+
+
+def load_indonesian_root_words() -> set[str]:
+    import Sastrawi
+
+    dict_path = os.path.join(os.path.dirname(Sastrawi.__file__), "Stemmer", "data", "kata-dasar.txt")
+    if not os.path.exists(dict_path):
+        return set()
+    with open(dict_path, "r", encoding="utf-8") as f:
+        return {line.strip().lower() for line in f if line.strip()}
+
+
+ID_ROOT_WORDS = load_indonesian_root_words()
 
 
 class CostSensitiveFocalLoss(nn.Module):
@@ -232,7 +257,8 @@ def extract_word_explicit_features(token: str, slang_set: set[str] | None = None
     has_foreign_cluster = 1.0 if re.search(r"(th|sh|ch|oo|ee|qu|x|tion|ing$)", lower) else 0.0
     in_cmu = 1.0 if (n >= 2 and lower in CMU_WORDS) else 0.0
     stemmed = ID_STEMMER.stem(lower)
-    in_id_or_slang = 1.0 if (stemmed != lower or (slang_set is not None and lower in slang_set)) else 0.0
+    is_valid_id_word = (stemmed in ID_ROOT_WORDS) or (stemmed != lower)
+    in_id_or_slang = 1.0 if (is_valid_id_word or (slang_set is not None and lower in slang_set)) else 0.0
     norm_len = min(n, 15) / 15.0
 
     return [
@@ -321,6 +347,27 @@ def load_slang_terms_csv(csv_path: str) -> set[str]:
     return terms
 
 
+def augment_skt_in_train_records(train_records: list[dict], multiplier: int = 3, seed: int = 42) -> list[dict]:
+    rng = random.Random(seed)
+    augmented = list(train_records)
+    skt_id = LABEL2ID["SKT"]
+
+    for rec in train_records:
+        if skt_id not in rec["labels"]:
+            continue
+        for _ in range(multiplier):
+            new_tokens = []
+            for tok, lbl in zip(rec["tokens"], rec["labels"]):
+                if lbl == skt_id:
+                    cand = rng.choice(COMMON_ID_ABBR)
+                    new_tokens.append(cand.upper() if rng.random() < 0.5 else cand.lower())
+                else:
+                    new_tokens.append(tok)
+            augmented.append({"tokens": new_tokens, "labels": list(rec["labels"])})
+
+    return augmented
+
+
 class CharVocab:
     def __init__(self):
         self.char2idx = {"<PAD>": 0, "<UNK>": 1}
@@ -329,7 +376,7 @@ class CharVocab:
             self.char2idx[ch] = len(self.char2idx)
 
     def encode_word(self, word: str, max_word_len: int = 16) -> list[int]:
-        ids = [self.char2idx.get(ch, 1) for ch in word[:max_word_len]]
+        ids = [self.char2idx.get(ch, 1) for ch in word.lower()[:max_word_len]]
         return ids + [0] * (max_word_len - len(ids))
 
     def __len__(self):
@@ -576,6 +623,7 @@ def main():
         print(f"{'=' * 65}")
 
         train_records = [ln for i in train_idx for ln in all_pantuns[i]["lines"]]
+        train_records = augment_skt_in_train_records(train_records, multiplier=8, seed=args.seed + fold)
         val_records = [ln for i in val_idx for ln in all_pantuns[i]["lines"]]
 
         train_ds = HybridPantunDataset(

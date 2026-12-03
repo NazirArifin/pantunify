@@ -2,9 +2,9 @@ import csv
 import json
 import re
 
-CSV_PATH = "data/article5/pantun_gaul.csv"
-JSON_IN_PATH = "data/article5/pantun_golden.json"
-JSON_OUT_PATH = "data/article5/pantun_golden_lines.json"
+CSV_PATH = "data/article5/pantun_200_golden_final.csv"
+JSON_IN_PATH = "data/article5/pantun_200_bio.json"
+JSON_OUT_PATH = "data/article5/pantun_200_golden_lines.json"
 
 
 def norm_chars(text: str) -> str:

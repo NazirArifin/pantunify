@@ -1,4 +1,88 @@
 import numpy as np
+import random
+import csv
+import os
+import joblib
+import sklearn_crfsuite
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
+from crf_onc_features import extract_crf_unit_features
+
+
+def augment_crf_onc_train_data(
+    train_data: list[dict],
+    stemmer=None,
+    multiplier: int = 8,
+    seed: int = 42,
+) -> list[dict]:
+    """
+    Menyuntikkan sampel sintetis terarah ke data latih CRF 6-State (O1..C2)
+    untuk menyeimbangkan kelas langka (N2, C2) dan artefak transkripsi g2p-id (-au -> a+o).
+    """
+    rng = random.Random(seed)
+
+    # Pola (token, units_ipa, gold_onc_tags)
+    synthetic_templates = [
+        # --- 1. Diftong /au/ dengan artefak g2p-id ('a' + 'o' di EOS) -> N1 N2 ---
+        ("merantau", ["m", "ə", "r", "a", "n", "t", "a", "o"], ["O1", "N1", "O1", "N1", "C1", "O1", "N1", "N2"]),
+        ("jikalau", ["dʒ", "i", "k", "a", "l", "a", "o"], ["O1", "N1", "O1", "N1", "O1", "N1", "N2"]),
+        ("pulau", ["p", "u", "l", "a", "o"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("hijau", ["h", "i", "dʒ", "a", "o"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("danau", ["d", "a", "n", "a", "o"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("kalau", ["k", "a", "l", "a", "o"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("galau", ["ɡ", "a", "l", "a", "o"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("kemarau", ["k", "ə", "m", "a", "r", "a", "o"], ["O1", "N1", "O1", "N1", "O1", "N1", "N2"]),
+
+        # --- 2. Diftong /ai/, /oi/, /ei/, /eu/ -> N1 N2 ---
+        ("pantai", ["p", "a", "n", "t", "a", "i"], ["O1", "N1", "C1", "O1", "N1", "N2"]),
+        ("sampai", ["s", "a", "m", "p", "a", "i"], ["O1", "N1", "C1", "O1", "N1", "N2"]),
+        ("damai", ["d", "a", "m", "a", "i"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("ramai", ["r", "a", "m", "a", "i"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("amboi", ["a", "m", "b", "o", "i"], ["N1", "C1", "O1", "N1", "N2"]),
+        ("sepoi", ["s", "ə", "p", "o", "i"], ["O1", "N1", "O1", "N1", "N2"]),
+        ("survei", ["s", "u", "r", "f", "e", "i"], ["O1", "N1", "C1", "O1", "N1", "N2"]),
+        ("teuku", ["t", "ə", "u", "k", "u"], ["O1", "N1", "N2", "O1", "N1"]),
+        ("geulis", ["ɡ", "ə", "u", "l", "i", "s"], ["O1", "N1", "N2", "O1", "N1", "C1"]),
+
+        # --- 3. Kontras Hiatus Leksikal & Morfologis (Wajib terpisah -> N1 N1) ---
+        ("mau", ["m", "a", "u"], ["O1", "N1", "N1"]),
+        ("tau", ["t", "a", "u"], ["O1", "N1", "N1"]),
+        ("bau", ["b", "a", "u"], ["O1", "N1", "N1"]),
+        ("dai", ["d", "a", "i"], ["O1", "N1", "N1"]),
+        ("eeh", ["e", "e", "h"], ["N1", "N1", "C1"]),
+        ("cintai", ["tʃ", "i", "n", "t", "a", "i"], ["O1", "N1", "C1", "O1", "N1", "N1"]),
+        ("seumur", ["s", "ə", "u", "m", "u", "r"], ["O1", "N1", "N1", "O1", "N1", "C1"]),
+        ("seutuhnya", ["s", "ə", "u", "t", "u", "h", "ɲ", "a"], ["O1", "N1", "N1", "O1", "N1", "C1", "O1", "N1"]),
+        ("keuangan", ["k", "ə", "u", "a", "ŋ", "a", "n"], ["O1", "N1", "N1", "N1", "O1", "N1", "C1"]),
+        ("diambil", ["d", "i", "a", "m", "b", "i", "l"], ["O1", "N1", "N1", "C1", "O1", "N1", "C1"]),
+
+        # --- 4. Koda Ganda (C1 C2) & Kluster Onset 3 Konsonan (O1 O2 O2) ---
+        ("teks", ["t", "ɛ", "k", "s"], ["O1", "N1", "C1", "C2"]),
+        ("konteks", ["k", "o", "n", "t", "ɛ", "k", "s"], ["O1", "N1", "C1", "O1", "N1", "C1", "C2"]),
+        ("kompleks", ["k", "o", "m", "p", "l", "ɛ", "k", "s"], ["O1", "N1", "C1", "O1", "O2", "N1", "C1", "C2"]),
+        ("pers", ["p", "ɛ", "r", "s"], ["O1", "N1", "C1", "C2"]),
+        ("sains", ["s", "a", "i", "n", "s"], ["O1", "N1", "N2", "C1", "C2"]),
+        ("stres", ["s", "t", "r", "ɛ", "s"], ["O1", "O2", "O2", "N1", "C1"]),
+        ("struktur", ["s", "t", "r", "u", "k", "t", "u", "r"], ["O1", "O2", "O2", "N1", "C1", "O1", "N1", "C1"]),
+    ]
+
+    augmented = list(train_data)
+    for _ in range(multiplier):
+        shuffled = list(synthetic_templates)
+        rng.shuffle(shuffled)
+        for tok, units, onc_tags in shuffled:
+            x_feats, morph_bounds = extract_crf_unit_features(units, token=tok, stemmer=stemmer)
+            augmented.append({
+                "token": tok,
+                "units": units,
+                "x_feats": x_feats,
+                "morph_bounds": morph_bounds,
+                "y_onc": onc_tags,
+            })
+
+    rng.shuffle(augmented)
+    return augmented
 
 # 6 State DFA Fonotaktik Bahasa Indonesia: (O1)(O2) N1 (N2) (C1)(C2)
 STATES = ["O1", "O2", "N1", "N2", "C1", "C2"]
@@ -62,7 +146,7 @@ def bi_to_onc_labels(units: list[str], bi_tags: list[str]) -> list[str]:
 # ==============================================================================
 # 2. DETEKSI BATAS MORFEM PADA UNIT FONEM (Prefiks & Sufiks -i / -an)
 # ==============================================================================
-def get_morpheme_boundaries(token: str, units: list[str]) -> list[int]:
+def get_morpheme_boundaries(token: str, units: list[str], stemmer=None) -> list[int]:
     """Menghasilkan flag is_morpheme_boundary (0 atau 1) sejajar dengan deretan unit fonem."""
     n = len(units)
     flags = [0] * n
@@ -261,14 +345,6 @@ def constrained_viterbi_syllabify(crf_model, units: list[str], x_feats: list[dic
     }
 
 
-import csv
-import os
-import joblib
-import sklearn_crfsuite
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
-from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
-
 # 1. Konfigurasi Path
 TRAIN_CRF_DATA_PATH = "data/article5/manual_bi_random_sample_augmented.csv"
 SAVE_CRF_ONC_PATH = "data/article5/crf_layer3_onc_fsa.joblib"
@@ -322,27 +398,7 @@ def bi_to_onc_labels(units: list[str], bi_tags: list[str]) -> list[str]:
     return onc
 
 
-# 3. Deteksi Batas Morfem & Ekstraksi Fitur CRF (Wajib Identik antara Train & Inference)
-def get_morpheme_boundaries(token: str, units: list[str]) -> list[int]:
-    n = len(units)
-    flags = [0] * n
-    t = "".join(ch for ch in str(token).lower() if ch.isalpha())
-    if n < 3 or not t:
-        return flags
-
-    for pref in ("di", "ke", "se"):
-        if t.startswith(pref) and len(t) >= 4 and t[len(pref)] in "aiueo":
-            if len(pref) < n:
-                flags[len(pref)] = 1
-
-    if t.endswith("ai") and len(t) >= 5:
-        lemma = _id_stemmer.stem(t)
-        if lemma.endswith("a") and not lemma.endswith("ai"):
-            flags[-1] = 1
-    return flags
-
-
-def extract_crf_unit_features(units: list[str], token: str = "") -> tuple[list[dict], list[int]]:
+def extract_crf_unit_features(units: list[str], token: str = "", stemmer=None) -> tuple[list[dict], list[int]]:
     n = len(units)
     morph_bounds = get_morpheme_boundaries(token, units)
     classes = [get_phoneme_class(u) for u in units]
@@ -457,6 +513,7 @@ print(f"[INFO] Total urutan kata valid dimuat: {len(dataset)}")
 
 # Split 80:20 (jika dataset memiliki 'pantun_id', gunakan GroupShuffleSplit agar bebas leakage)
 train_data, val_data = train_test_split(dataset, test_size=0.2, random_state=42)
+train_data = augment_crf_onc_train_data(train_data, stemmer=_id_stemmer, multiplier=10, seed=42)
 
 X_train = [d["x_feats"] for d in train_data]
 y_train = [d["y_onc"] for d in train_data]

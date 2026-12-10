@@ -72,6 +72,77 @@ def load_indonesian_root_words() -> set[str]:
 ID_ROOT_WORDS = load_indonesian_root_words()
 
 
+import copy
+import random
+
+def _corrupt_word_once(word: str, rng: random.Random) -> str | None:
+    """Buat 1 typo ringan di tengah kata sambil menjaga huruf awal & akhir."""
+    w = word.lower()
+    if len(w) < 6 or not w.isalpha():
+        return None
+
+    op = rng.choice(["delete", "swap"])
+    if op == "delete":
+        idx = rng.randint(1, len(w) - 2)
+        cand = w[:idx] + w[idx + 1 :]
+    else:
+        idx = rng.randint(1, len(w) - 3)
+        cand = w[:idx] + w[idx + 1] + w[idx] + w[idx + 2 :]
+
+    # Gunakan ID_ROOT_WORDS yang sudah didefinisikan di train_hybrid_all_in_one.py
+    if cand == w or cand in ID_ROOT_WORDS or ID_STEMMER.stem(cand) in ID_ROOT_WORDS:
+        return None
+
+    return cand
+
+
+def augment_synthetic_nonstd(
+    train_records: list[dict],
+    aug_ratio: float = 0.25,
+    seed: int = 42,
+) -> list[dict]:
+    """
+    Menyisipkan 1 token synthetic typo berlabel LABEL2ID['NONSTD'] pada sebagian
+    sampel train_records yang sudah berbentuk {'tokens': [...], 'labels': [...]}.
+    """
+    rng = random.Random(seed)
+    augmented = list(train_records)
+    o_id = LABEL2ID["O"]
+    nonstd_id = LABEL2ID["NONSTD"]
+
+    for record in train_records:
+        if rng.random() > aug_ratio:
+            continue
+
+        tokens = record["tokens"]
+        labels = record["labels"]
+
+        # Cari kandidat token baku (label == LABEL2ID['O']), panjang >= 6, dan bukan nama diri
+        cand_indices = [
+            i
+            for i, (tok, lbl) in enumerate(zip(tokens, labels))
+            if lbl == o_id
+            and len(tok) >= 6
+            and tok.isalpha()
+            and not tok.istitle()
+            and ID_STEMMER.stem(tok.lower()) in ID_ROOT_WORDS
+        ]
+    
+        if not cand_indices:
+            continue
+
+        target_idx = rng.choice(cand_indices)
+        corrupted = _corrupt_word_once(tokens[target_idx], rng)
+        if not corrupted:
+            continue
+
+        new_record = copy.deepcopy(record)
+        new_record["tokens"][target_idx] = corrupted
+        new_record["labels"][target_idx] = nonstd_id
+        augmented.append(new_record)
+
+    return augmented
+
 class CostSensitiveFocalLoss(nn.Module):
     """
     Kombinasi Focal Loss (dengan pt murni) dan Matriks Penalti Pasangan Kelas (4x4).
@@ -147,7 +218,7 @@ class CharCNN(nn.Module):
 
 
 class HybridPantunWordClassifier(nn.Module):
-    def __init__(self, bert_model_name, char_vocab_size, num_explicit_feats=8, num_labels=4):
+    def __init__(self, bert_model_name, char_vocab_size, num_explicit_feats=9, num_labels=4):
         super().__init__()
         self.bert_model_name = bert_model_name
         self.char_vocab_size = char_vocab_size
@@ -241,25 +312,28 @@ class HybridPantunWordClassifier(nn.Module):
         return model, tokenizer, char2idx, cfg
 
 
-def extract_word_explicit_features(token: str, slang_set: set[str] | None = None) -> list[float]:
+def extract_word_explicit_features(token: str, slang_set: set[str], word_idx: int = 0) -> list[float]:
     raw = str(token).strip()
     alpha = "".join(ch for ch in raw if ch.isalpha())
     n = len(alpha)
     if n == 0:
-        return [0.0] * 8
+        return [0.0] * 9
 
     lower = alpha.lower()
+    lemma = ID_STEMMER.stem(lower)
     vowel_count = sum(1 for ch in alpha if ch in VOWELS)
     vowel_ratio = vowel_count / n
     is_all_upper = 1.0 if (alpha.isupper() and n >= 2) else 0.0
     is_short_no_vowel = 1.0 if (n <= 4 and vowel_count == 0) else 0.0
     has_repeated_char = 1.0 if re.search(r"(.)\1{2,}", lower) else 0.0
-    has_foreign_cluster = 1.0 if re.search(r"(th|sh|ch|oo|ee|qu|x|tion|ing$)", lower) else 0.0
-    in_cmu = 1.0 if (n >= 2 and lower in CMU_WORDS) else 0.0
-    stemmed = ID_STEMMER.stem(lower)
-    is_valid_id_word = (stemmed in ID_ROOT_WORDS) or (stemmed != lower)
-    in_id_or_slang = 1.0 if (is_valid_id_word or (slang_set is not None and lower in slang_set)) else 0.0
+    has_foreign_cluster = 1.0 if re.search(
+        r"(th|sh|ch|ph|wh|oo|ee|qu|x|tion|sion|ment|ness|able|ible|ful|less|ing$|ed$|ly$|ure$|ine$|dy$|ple$)",
+        lower,
+    ) else 0.0
+    in_cmu = 1.0 if (n >= 3 and lower in CMU_WORDS and lemma not in ID_ROOT_WORDS) else 0.0
+    in_id_or_slang = 1.0 if (lemma in ID_ROOT_WORDS or lower in slang_set) else 0.0
     norm_len = min(n, 15) / 15.0
+    is_midline_title = 1.0 if (word_idx > 0 and alpha.istitle()) else 0.0
 
     return [
         vowel_ratio,
@@ -270,6 +344,7 @@ def extract_word_explicit_features(token: str, slang_set: set[str] | None = None
         in_cmu,
         in_id_or_slang,
         norm_len,
+        is_midline_title,
     ]
 
 
@@ -396,7 +471,7 @@ class HybridPantunDataset(Dataset):
         self.records = records
         self.tokenizer = tokenizer
         self.char_vocab = char_vocab
-        self.slang_set = slang_set
+        self.slang_set = slang_set if slang_set is not None else set()
         self.max_seq_len = max_seq_len
         self.max_word_len = max_word_len
 
@@ -429,7 +504,7 @@ class HybridPantunDataset(Dataset):
                 valid_labels.append(labels[w_idx])
 
         char_ids = [self.char_vocab.encode_word(w, self.max_word_len) for w in valid_words]
-        exp_feats = [extract_word_explicit_features(w, self.slang_set) for w in valid_words]
+        exp_feats = [extract_word_explicit_features(w, self.slang_set, word_idx=i) for i, w in enumerate(valid_words)]
 
         return {
             "input_ids": enc["input_ids"].squeeze(0),
@@ -451,7 +526,7 @@ def hybrid_collate_fn(batch: list[dict]) -> dict:
     attention_mask = torch.zeros((bsz, max_sub_len), dtype=torch.long)
     word_subword_map = torch.zeros((bsz, max_words), dtype=torch.long)
     char_ids = torch.zeros((bsz, max_words, max_char_len), dtype=torch.long)
-    explicit_feats = torch.zeros((bsz, max_words, 8), dtype=torch.float)
+    explicit_feats = torch.zeros((bsz, max_words, 9), dtype=torch.float)
     labels = torch.full((bsz, max_words), fill_value=-100, dtype=torch.long)
 
     for i, item in enumerate(batch):
@@ -622,9 +697,11 @@ def main():
         print(f"MEMULAI FOLD {fold}/{args.num_folds} | Train: {len(train_idx)} | Val: {len(val_idx)}")
         print(f"{'=' * 65}")
 
-        train_records = [ln for i in train_idx for ln in all_pantuns[i]["lines"]]
-        train_records = augment_skt_in_train_records(train_records, multiplier=8, seed=args.seed + fold)
+        base_train_records = [ln for i in train_idx for ln in all_pantuns[i]["lines"]]
         val_records = [ln for i in val_idx for ln in all_pantuns[i]["lines"]]
+
+        train_records = augment_synthetic_nonstd(base_train_records, aug_ratio=0.15, seed=args.seed + fold + 100)
+        train_records = augment_skt_in_train_records(train_records, multiplier=8, seed=args.seed + fold)
 
         train_ds = HybridPantunDataset(
             train_records, tokenizer, char_vocab, slang_set_ref, args.max_seq_len, args.max_word_len
@@ -643,7 +720,7 @@ def main():
         model = HybridPantunWordClassifier(
             bert_model_name=args.model_name,
             char_vocab_size=len(char_vocab),
-            num_explicit_feats=8,
+            num_explicit_feats=9,
             num_labels=4,
         ).to(device)
 

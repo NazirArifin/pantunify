@@ -95,12 +95,12 @@ Lalu di dalam `extract_word_explicit_features`, ubah perhitungan `in_id_or_slang
 
 ```python
     stemmed = ID_STEMMER.stem(lower)
-    is_valid_id_word = (stemmed in ID_ROOT_WORDS) or (stemmed != lower)
+    is_valid_id_word = stemmed in ID_ROOT_WORDS
     in_id_or_slang = 1.0 if (is_valid_id_word or (slang_set is not None and lower in slang_set)) else 0.0
 
 ```
 
-*Efeknya:* Kata seperti `aku`, `tas`, `kue`, `bawa` akan bernilai **`1.0`** (kata dasar valid Indonesia), sedangkan `ktp`, `php`, `atm`, `sim`, `pln` akan bernilai **`0.0`**, sehingga lapisan `explicit_proj` memiliki pemisah yang sangat tegas antara kata baku pendek dan singkatan.
+*Efeknya:* Kata berimbuhan yang lema/akar katanya tidak ada di kamus kata dasar Sastrawi tidak lagi lolos hanya karena hasil stemming berbeda dari token asli, sehingga sinyal fitur lebih tegas untuk memisahkan kata baku vs nonbaku/OOV.
 
 ---
 
